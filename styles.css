@@ -83,3 +83,7 @@ button{font:inherit;cursor:pointer}
 body.lb-open{overflow:hidden}
 
 .lb[hidden]{display:none}
+
+.hero-banner{max-width:620px;margin:14px auto 0;padding:0 14px}
+.hero-banner img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow)}
+@media(min-width:640px){.hero-banner{margin-top:20px}}
