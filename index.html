@@ -10,9 +10,47 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="brand-mark.webp">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="دخول منصة DÉSHA GLOW">
+  <div class="intro-in">
+    <img class="intro-logo" src="brand-mark.webp" alt="DÉSHA GLOW — Perfumes · Skincare" width="760" height="760" fetchpriority="high" decoding="async">
+    <p class="intro-tag">Your Beauty, Your Signature</p>
+    <p class="intro-cats">عطور · سكن كير · شنط · أحذية</p>
+    <button id="introBtn" class="intro-btn" type="button">ادخل على المنصة</button>
+  </div>
+</div>
+<script>
+(function(){
+  var intro=document.getElementById('intro');
+  if(!intro) return;
+  var seen=false;
+  try{ seen = sessionStorage.getItem('dg_intro')==='1'; }catch(e){}
+  if(seen){
+    document.documentElement.classList.add('intro-skip');
+    intro.parentNode.removeChild(intro);
+    return;
+  }
+  document.body.classList.add('intro-on');
+  var gone=false;
+  function enter(){
+    if(gone) return;
+    gone=true;
+    try{ sessionStorage.setItem('dg_intro','1'); }catch(e){}
+    intro.classList.add('out');
+    document.body.classList.remove('intro-on');
+    var m=document.querySelector('main');
+    if(m) m.classList.add('reveal');
+    var fin=function(){ if(intro.parentNode) intro.parentNode.removeChild(intro); };
+    intro.addEventListener('transitionend',fin,{once:true});
+    setTimeout(fin,900);
+  }
+  document.getElementById('introBtn').addEventListener('click',enter);
+  document.addEventListener('keydown',function(e){ if(e.key==='Enter') enter(); });
+})();
+</script>
 <header class="site-head">
   <div class="head-in">
     <a class="brand" href="#top">
