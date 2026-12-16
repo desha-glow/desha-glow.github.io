@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DÉSHA GLOW — عطور · سكن كير · شنط · أحذية</title>
+<meta name="description" content="DÉSHA GLOW — كتالوج عطور وسكن كير وشنط وأحذية. أسعار بالجنيه المصري والطلب عبر واتساب.">
+<meta name="theme-color" content="#7C2C34">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="#top">
+      <span class="brand-mark">DÉSHA <em>GLOW</em></span>
+      <span class="brand-sub">Your Beauty, Your Signature</span>
+    </a>
+    <a class="wa" id="waTop" href="#" aria-label="اطلب على واتساب">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1a11 11 0 0 1-4-2.6 10 10 0 0 1-2-3c-.2-.6-.2-1.2 0-1.7.2-.4.5-.8.8-1 .2-.2.4-.2.6-.2h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .5.4.7 1.6 1.9 2.4 2.2.2.1.3.1.5-.1l.6-.7c.2-.2.3-.2.5-.1l1.6.8c.3.1.4.2.4.4 0 .2 0 .6-.2 1.1Z"/></svg>
+      <span>اطلب على واتساب</span>
+    </a>
+  </div>
+  <div class="tools">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" inputmode="search" placeholder="دوّر على منتج أو لون…" autocomplete="off" aria-label="بحث">
+    </div>
+    <nav class="chips" id="chips" aria-label="الأقسام"></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="hero-kicker">كتالوج</p>
+    <h1>DÉSHA GLOW</h1>
+    <p class="hero-tag">عطور · سكن كير · شنط · أحذية</p>
+    <p class="hero-note">اختار المنتج، شوف كل الصور والألوان، واطلب على واتساب.</p>
+  </section>
+
+  <div class="result-line"><span id="count"></span></div>
+  <section id="grid" class="grid" aria-live="polite"></section>
+  <p id="empty" class="empty" hidden>مفيش منتج بالاسم ده. جرّب كلمة تانية أو اختار قسم تاني.</p>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-brand">DÉSHA GLOW</div>
+  <div class="foot-tag">Your Beauty, Your Signature</div>
+  <div class="foot-links">
+    <a id="waFoot" href="#">واتساب</a>
+    <span>·</span>
+    <a href="#top">فوق</a>
+  </div>
+  <p class="foot-note">الأسعار بالجنيه المصري. الطلب والتوصيل بيتفق عليه على واتساب.</p>
+</footer>
+
+<div id="lb" class="lb" hidden>
+  <div class="lb-bar">
+    <button id="lbClose" class="lb-x" aria-label="إغلاق">✕</button>
+    <div class="lb-title"><span id="lbName"></span><span id="lbCount" class="lb-count"></span></div>
+  </div>
+  <div class="lb-stage">
+    <button id="lbPrev" class="lb-nav prev" aria-label="الصورة السابقة">‹</button>
+    <img id="lbImg" alt="">
+    <button id="lbNext" class="lb-nav next" aria-label="الصورة التالية">›</button>
+  </div>
+  <div class="lb-foot">
+    <div class="lb-price" id="lbPrice"></div>
+    <div class="lb-dots" id="lbDots"></div>
+    <a id="lbOrder" class="lb-order" href="#">اطلب المنتج ده</a>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
