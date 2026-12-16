@@ -38,11 +38,11 @@
       ],
       "desc": "شنطة يد جلد تقيل بشكل كلاسيكي، بتفاصيل ذهبية وسلسلة كتف.",
       "images": [
-        "bag-leather-1-p.webp",
+        "bag-leather-1.webp",
         "bag-leather-2.webp",
-        "bag-leather-3-p.webp",
+        "bag-leather-3.webp",
         "bag-leather-4.webp",
-        "bag-leather-5-p.webp",
+        "bag-leather-5.webp",
         "bag-leather-6.webp",
         "bag-leather-7.webp"
       ]
@@ -171,10 +171,10 @@
       "desc": "بوت طويل بكعب وإبزيم، متوفر بأكثر من لون.",
       "images": [
         "boot-long-1.webp",
-        "boot-long-2-p.webp",
+        "boot-long-2.webp",
         "boot-long-3.webp",
-        "boot-long-4-p.webp",
-        "boot-long-5-p.webp",
+        "boot-long-4.webp",
+        "boot-long-5.webp",
         "boot-long-6.webp"
       ]
     },
@@ -199,13 +199,13 @@
       ],
       "desc": "فلات ولوفر وماليز، مريح للاستخدام اليومي.",
       "images": [
-        "shoe-flats-1-p.webp",
-        "shoe-flats-2-p.webp",
-        "shoe-flats-3-p.webp",
-        "shoe-flats-4-p.webp",
-        "shoe-flats-5-p.webp",
-        "shoe-flats-6-p.webp",
-        "shoe-flats-7-p.webp"
+        "shoe-flats-1.webp",
+        "shoe-flats-2.webp",
+        "shoe-flats-3.webp",
+        "shoe-flats-4.webp",
+        "shoe-flats-5.webp",
+        "shoe-flats-6.webp",
+        "shoe-flats-7.webp"
       ]
     },
     {
@@ -229,14 +229,14 @@
       ],
       "desc": "كعب ولوفر بألوان متعددة، المقاسات حسب المتاح في كل لون.",
       "images": [
-        "shoe-heels-1-p.webp",
-        "shoe-heels-2-p.webp",
-        "shoe-heels-3-p.webp",
-        "shoe-heels-4-p.webp",
-        "shoe-heels-5-p.webp",
-        "shoe-heels-6-p.webp",
-        "shoe-heels-7-p.webp",
-        "shoe-heels-8-p.webp"
+        "shoe-heels-1.webp",
+        "shoe-heels-2.webp",
+        "shoe-heels-3.webp",
+        "shoe-heels-4.webp",
+        "shoe-heels-5.webp",
+        "shoe-heels-6.webp",
+        "shoe-heels-7.webp",
+        "shoe-heels-8.webp"
       ]
     },
     {
@@ -247,12 +247,15 @@
       "colors": [],
       "desc": "مجموعة ٣ عطور بروائح فانيليا ومسك وعود، ثابتة ومناسبة كهدية.",
       "images": [
-        "perfume-real-5.webp",
-        "perfume-real-1.webp",
-        "perfume-real-6.webp",
-        "perfume-real-3.webp",
-        "perfume-real-2.webp",
-        "perfume-real-4.webp"
+        "perfume-vanilla-1v3.webp",
+        "perfume-vanilla-2v3.webp",
+        "perfume-vanilla-3v3.webp",
+        "perfume-shot-1.webp",
+        "perfume-shot-2.webp",
+        "perfume-shot-3.webp",
+        "perfume-shot-4.webp",
+        "perfume-shot-5.webp",
+        "perfume-shot-6.webp"
       ]
     },
     {

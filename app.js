@@ -140,3 +140,21 @@ fetch('products.json')
     el('#grid').innerHTML = '<p class="empty">مش قادرين نحمّل الكتالوج. جرّب تحديث الصفحة.</p>';
     console.error(err);
   });
+
+/* ---- visit counter (free, no account, no cookies) ---- */
+const CNT_API = 'https://abacus.jasoncameron.dev';
+const CNT_NS = 'desha-glow-k7q2m9';
+function cntHit(key) {
+  try { fetch(`${CNT_API}/hit/${CNT_NS}/${key}`, { cache: 'no-store' }).catch(() => {}); } catch (e) {}
+}
+let counted = false;
+function countEntry() {
+  if (counted) return;
+  counted = true;
+  cntHit('opens');
+  try {
+    if (!localStorage.getItem('dg_v1')) { localStorage.setItem('dg_v1', '1'); cntHit('visitors'); }
+  } catch (e) { cntHit('visitors'); }
+}
+if (!document.getElementById('intro')) countEntry();
+document.addEventListener('dg:entered', countEntry, { once: true });
