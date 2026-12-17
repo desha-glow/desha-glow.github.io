@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<title>إحصائيات الدخول — DÉSHA GLOW</title>
+<style>
+  :root{--plum:#7C2C34;--pink:#9F515D;--gold:#D5AB7B;--gold-soft:#F4DCB4;--bg:#FCF4EC;--ink:#3E2126;--muted:#8A6A6A;--line:#EFDFD9}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:radial-gradient(120% 70% at 50% 0%,#FBE7E4 0%,var(--bg) 55%);color:var(--ink);
+       font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;padding:26px 18px 40px}
+  .wrap{max-width:520px;margin:0 auto}
+  .brand{text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:24px;letter-spacing:.14em;color:var(--plum)}
+  .sub{text-align:center;color:var(--gold);font-size:11px;letter-spacing:.3em;text-transform:uppercase;margin-top:4px}
+  h1{font-size:17px;text-align:center;color:var(--plum);margin:22px 0 14px;font-weight:800}
+  .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 18px;box-shadow:0 10px 30px rgba(124,44,52,.09);margin-bottom:14px}
+  .big{font-size:52px;font-weight:800;color:var(--plum);text-align:center;line-height:1;font-variant-numeric:tabular-nums}
+  .big small{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:10px;letter-spacing:.02em}
+  .row{display:flex;gap:12px}
+  .row .card{flex:1;margin:0;text-align:center;padding:18px 12px}
+  .num{font-size:28px;font-weight:800;color:var(--pink);font-variant-numeric:tabular-nums}
+  .lbl{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+  .note{font-size:12.5px;color:var(--muted);line-height:1.75}
+  .note b{color:var(--ink)}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;font-size:11.5px;color:var(--muted)}
+  button{font:inherit;font-size:13px;font-weight:800;color:#fff;background:var(--plum);border:0;border-radius:999px;padding:9px 18px;cursor:pointer}
+  button:active{transform:translateY(1px)}
+  .err{color:#9B2C2C;font-size:13px;text-align:center;line-height:1.7}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">DÉSHA GLOW</div>
+  <div class="sub">Your Beauty, Your Signature</div>
+  <h1>إحصائيات الدخول للمنصة</h1>
+
+  <div class="card">
+    <div class="big" id="visitors">—</div>
+    <small>زائر (جهاز/متصفح فريد)</small>
+  </div>
+
+  <div class="row">
+    <div class="card"><div class="num" id="opens">—</div><div class="lbl">عدد فتحات الكتالوج</div></div>
+    <div class="card"><div class="num" id="avg">—</div><div class="lbl">متوسط الفتحات للزائر</div></div>
+  </div>
+
+  <div class="card note">
+    <b>الفرق بين الرقمين:</b> «الزائر» بيتحسب مرة واحدة لكل متصفح (بيتخزن علامة صغيرة في المتصفح)،
+    و«الفتحات» بتزيد كل مرة حد يدخل الكتالوج. يعني الفتحات أكتر من الزوار لو نفس الشخص رجع تاني.
+    <br><br>
+    <b>مهم:</b> العدد ده تقريبي — مش تحليلات دقيقة زي Google Analytics. أي حد يقفل بيانات المتصفح بيتحسب زائر جديد،
+    والأرقام ممكن تتأثر لو الخدمة المجانية اللي بتعد وقفت أو حد عبث بالعداد. مفيش بيانات شخصية بتتسجل، ولا كوكيز.
+  </div>
+
+  <div class="foot">
+    <span id="stamp">بيتم التحديث…</span>
+    <button id="reload" type="button">تحديث</button>
+  </div>
+  <p class="err hide" id="err">مش قادر أوصل لخدمة العدّاد دلوقتي. جرّب تحديث الصفحة بعد شوية.</p>
+</div>
+<script>
+(function(){
+  var API='https://abacus.jasoncameron.dev/get/desha-glow-k7q2m9/';
+  var $=function(id){return document.getElementById(id)};
+  function get(k){
+    return fetch(API+k,{cache:'no-store'}).then(function(r){
+      if(!r.ok) throw new Error('http '+r.status);
+      return r.json();
+    }).then(function(j){ return typeof j.value==='number'? j.value : null; });
+  }
+  function show(){
+    $('err').classList.add('hide');
+    Promise.all([get('visitors'),get('opens')]).then(function(v){
+      var vis=v[0], opens=v[1];
+      if(vis===null&&opens===null) throw new Error('bad');
+      $('visitors').textContent = vis===null? '—' : vis.toLocaleString('ar-EG');
+      $('opens').textContent = opens===null? '—' : opens.toLocaleString('ar-EG');
+      $('avg').textContent = (vis&&opens)? (Math.round(opens/vis*10)/10).toLocaleString('ar-EG') : '—';
+      $('stamp').textContent = 'آخر تحديث: ' + new Date().toLocaleString('ar-EG',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'});
+    }).catch(function(){
+      $('err').classList.remove('hide');
+      $('stamp').textContent = 'تعذّر التحديث';
+    });
+  }
+  $('reload').addEventListener('click',show);
+  show();
+})();
+</script>
+</body>
+</html>
