@@ -81,8 +81,9 @@ function paintLB() {
   el('#lbName').textContent = p.name;
   el('#lbCount').textContent = `${i + 1} / ${p.images.length}`;
   const cur = state.data.brand.currency;
-  el('#lbPrice').innerHTML = p.priceNote ? p.priceNote
-    : `${money(p.price, cur)}${p.oldPrice ? ` <s style="opacity:.55">${money(p.oldPrice, cur)}</s>` : ''}`;
+  const oldP = p.oldPrice ? ` <s style="opacity:.55">${money(p.oldPrice, cur)}</s>` : '';
+  el('#lbPrice').innerHTML = p.priceNote ? p.priceNote + oldP
+    : `${money(p.price, cur)}${oldP}`;
   el('#lbDots').innerHTML = p.images.map((_, k) => `<button class="dot${k === i ? ' on' : ''}" data-k="${k}" aria-label="صورة ${k + 1}"></button>`).join('');
   document.querySelectorAll('.dot').forEach(d => d.addEventListener('click', () => { lb.i = +d.dataset.k; paintLB(); }));
   const single = p.images.length < 2;
