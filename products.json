@@ -508,9 +508,6 @@
    "colors": [],
    "desc": "مجموعة ٣ عطور بروائح فانيليا ومسك وعود، ثابتة ومناسبة كهدية.",
    "images": [
-    "perfume-vanilla-1v3.webp",
-    "perfume-vanilla-2v3.webp",
-    "perfume-vanilla-3v3.webp",
     "perfume-shot-1.webp",
     "perfume-shot-2.webp",
     "perfume-shot-3.webp",
@@ -528,9 +525,9 @@
    "colors": [],
    "desc": "سبلاش معطر للجسم برشاش، ٢٣٦ مل، بروائح حلوة وخفيفة وثبات طويل.",
    "images": [
-    "body-mist-1v3.webp",
-    "body-mist-2v3.webp",
-    "body-mist-3v3.webp"
+    "body-mist-r4.webp",
+    "body-mist-r2.webp",
+    "body-mist-r3.webp"
    ]
   }
  ]
