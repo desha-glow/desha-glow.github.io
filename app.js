@@ -127,10 +127,48 @@ function wire() {
   });
 }
 
+
+/* ---- control page overrides (signed; public read) ---- */
+const OV_URL = 'https://api.restful-api.dev/objects/ff808181a2289a8e01a284e84c061d3e';
+const OV_PUB = {"key_ops":["verify"],"ext":true,"kty":"EC","x":"tOPwjR9akwXksMwDOn01BSS4vRJSq_EpUhk_ixOl5ho","y":"et5wSXiAYdsBr3sKOgNkH2iE7VMG4jDTmF10crhfT_s","crv":"P-256"};
+async function ovVerify(payload, sigB64) {
+  try {
+    const key = await crypto.subtle.importKey('jwk', OV_PUB, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+    const sig = Uint8Array.from(atob(sigB64), c => c.charCodeAt(0));
+    return await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, sig, new TextEncoder().encode(payload));
+  } catch (e) { return false; }
+}
+async function ovLoad() {
+  try {
+    const c = new AbortController();
+    const t = setTimeout(() => c.abort(), 2500);
+    const r = await fetch(OV_URL, { cache: 'no-store', signal: c.signal });
+    clearTimeout(t);
+    if (!r.ok) return null;
+    const j = await r.json();
+    const d = j && j.data;
+    if (!d || !d.payload || !d.sig) return null;
+    if (!(await ovVerify(d.payload, d.sig))) return null;
+    const o = JSON.parse(d.payload);
+    return (o && o.v === 1) ? o : null;
+  } catch (e) { return null; }
+}
+function ovApply(d, o) {
+  if (!o) return d;
+  const hid = new Set(o.hidden || []);
+  const pr = o.prices || {};
+  d.products = d.products.filter(p => !hid.has(p.id)).map(p => {
+    const n = pr[p.id];
+    return (typeof n === 'number' && n > 0) ? Object.assign({}, p, { price: n }) : p;
+  });
+  return d;
+}
+
 fetch('products.json')
   .then(r => r.json())
-  .then(d => {
-    state.data = d;
+  .then(async d => {
+    const ov = await ovLoad();
+    state.data = ovApply(d, ov);
     const wa = d.brand.whatsapp;
     ['#waTop', '#waFoot', '#lbOrder'].forEach(s => el(s).href = wa);
     el('#lbOrder').target = '_blank';
