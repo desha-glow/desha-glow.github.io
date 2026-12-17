@@ -5,8 +5,8 @@ const fmt = n => n.toLocaleString('ar-EG');
 const money = (p, cur) => `${fmt(p)} ${cur}`;
 
 function priceHTML(p, cur) {
-  if (p.priceNote) return `<span class="p-note">${p.priceNote}</span>`;
   const old = p.oldPrice ? `<span class="p-old">${money(p.oldPrice, cur)}</span>` : '';
+  if (p.priceNote) return `<span class="p-note">${p.priceNote}</span>${old}`;
   return `<span class="p-now">${money(p.price, cur)}</span>${old}`;
 }
 
