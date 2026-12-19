@@ -15,7 +15,7 @@
   header{text-align:center;margin-bottom:14px}
   .brand{font-family:Georgia,serif;font-size:22px;letter-spacing:.14em;color:var(--plum)}
   .sub{color:var(--gold);font-size:11px;letter-spacing:.28em;text-transform:uppercase;margin-top:4px}
-  h1{font-size:16px;margin:16px 0 6px;color:var(--plum)}
+  h1{font-size:16px;margin:16px 0 6px;color:var(--plum);display:flex;align-items:center;gap:8px}
   .hint{font-size:12.5px;color:var(--muted);line-height:1.7;margin:0 0 14px}
   #status{position:sticky;top:0;z-index:5;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:12px;text-align:center}
   #status.ok{color:#1B6B3A;border-color:#BFE3CC}
@@ -30,6 +30,29 @@
   button.off{background:#F1E3DE;color:var(--plum)}
   button:active{transform:translateY(1px)}
   .foot{font-size:11.5px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.8}
+
+  /* orders */
+  .obar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .cnt{font-size:12.5px;font-weight:800;color:var(--plum);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+  .obar button{padding:8px 14px;font-size:12.5px}
+  .o{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;border-inline-start:4px solid var(--plum)}
+  .o.done{border-inline-start-color:#BFE3CC;background:#FBFFFC}
+  .o-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .o-when{font-size:11.5px;color:var(--muted);font-weight:700}
+  .o-st{font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 9px;background:#F6E2E0;color:var(--plum)}
+  .o.done .o-st{background:#E7F5EC;color:#1B6B3A}
+  .o-prod{font-size:14.5px;font-weight:800;line-height:1.4}
+  .o-opt{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px}
+  .o-price{font-size:13px;font-weight:800;color:var(--pink-deep);margin-top:3px}
+  .o-who{font-size:13px;margin-top:7px;line-height:1.6}
+  .o-who a{color:var(--plum);font-weight:800;direction:ltr;display:inline-block}
+  .o-addr{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:3px}
+  .o-note{font-size:12px;color:var(--gold-deep,#815721);background:#FDF6EA;border-radius:8px;padding:6px 9px;margin-top:6px;line-height:1.5}
+  .o-acts{display:flex;gap:8px;margin-top:10px}
+  .o-acts button{padding:8px 14px;font-size:12.5px}
+  .o-acts .del{background:#F1E3DE;color:#9B2C2C}
+  .o-empty{background:#fff;border:1px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--muted);font-size:13px}
+  .divider{height:1px;background:var(--line);margin:22px 0 4px}
 </style>
 </head>
 <body>
@@ -38,20 +61,122 @@
     <div class="brand">DÉSHA GLOW</div>
     <div class="sub">Your Beauty, Your Signature</div>
   </header>
-  <h1>لوحة التحكم</h1>
+
+  <h1>الطلبات</h1>
+  <p class="hint">كل طلب جاي من الموقع بيظهر هنا: مين طلبه، إيه المنتج، اللون والمقاس، رقمه وعنوانه، ووقت الطلب.</p>
+  <div class="obar">
+    <span class="cnt" id="ocount">…</span>
+    <button id="orefresh" type="button">تحديث</button>
+  </div>
+  <div id="olist"></div>
+
+  <div class="divider"></div>
+  <h1>الكتالوج</h1>
   <p class="hint">دوس على «مخفي» عشان تشيل منتج من الكتالوج، ودوس تاني عشان يرجعه. غيّر السعر في الخانة واطلع بره الخانة عشان يتحفظ. التغيير بيوصل للموقع في ثانية.</p>
   <div id="status">جاري التحميل…</div>
   <div id="list"></div>
   <p class="foot">الصفحة دي خاصة ومش متوصّلة من الموقع.<br>لو حصلت مشكلة، آخر نسخة محفوظة بتظهر تلقائي في المرة الجاية.</p>
 </div>
 <script>
+/* ---- orders (Supabase) ---- */
+const SB_URL = 'https://zxqhpwutinfineuldsuf.supabase.co';
+const SB_KEY = 'sb_publishable_Y3oxB3bDqNMJyzjyuyJszA_kR2WMhgw';
+const PIN = '5aaf01758840d67c72fabdf065a31e7a';
+
+const $ = s => document.querySelector(s);
+const ar = n => n.toLocaleString('ar-EG');
+function setStatus(msg, cls) { const e = $('#status'); e.textContent = msg; e.className = cls || ''; }
+
+function when(iso) {
+  const d = new Date(iso);
+  try {
+    return d.toLocaleString('ar-EG', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' });
+  } catch (e) { return d.toLocaleString(); }
+}
+function waNum(p) {
+  const d = (p || '').replace(/[^\d]/g, '');
+  if (d.startsWith('20')) return d;
+  if (d.startsWith('0')) return '20' + d.slice(1);
+  return d;
+}
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+let orders = [];
+
+async function rpc(fn, body) {
+  const r = await fetch(SB_URL + '/rest/v1/rpc/' + fn, {
+    method: 'POST',
+    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  if (!r.ok) throw new Error('http ' + r.status);
+  return r.json();
+}
+
+function paintOrders() {
+  const open = orders.filter(o => o.status !== 'done').length;
+  $('#ocount').textContent = orders.length
+    ? (open ? ar(open) + ' طلب جديد من ' + ar(orders.length) : ar(orders.length) + ' طلب — كله اتظبط')
+    : 'مفيش طلبات لسه';
+  if (!orders.length) {
+    $('#olist').innerHTML = '<div class="o-empty">لسه مفيش طلبات. أول ما حد يطلب من الموقع هيظهر هنا في ثانية.</div>';
+    return;
+  }
+  $('#olist').innerHTML = orders.map(o => {
+    const done = o.status === 'done';
+    const opts = [o.color, o.size].filter(Boolean).map(x => esc(x)).join(' · ');
+    return '<div class="o' + (done ? ' done' : '') + '">'
+      + '<div class="o-top"><span class="o-when">' + esc(when(o.created_at)) + '</span>'
+      + '<span class="o-st">' + (done ? 'اتنفذ' : 'جديد') + '</span></div>'
+      + '<div class="o-prod">' + esc(o.product_name) + '</div>'
+      + (opts ? '<div class="o-opt">' + opts + '</div>' : '')
+      + '<div class="o-price">' + esc(o.price_label || (o.price != null ? ar(o.price) + ' ج.م' : 'عند الطلب')) + '</div>'
+      + '<div class="o-who">' + esc(o.customer_name) + ' — <a href="https://wa.me/' + waNum(o.phone) + '" target="_blank" rel="noopener">' + esc(o.phone) + '</a></div>'
+      + '<div class="o-addr">' + esc(o.address) + '</div>'
+      + (o.note ? '<div class="o-note">' + esc(o.note) + '</div>' : '')
+      + '<div class="o-acts">'
+      + '<button data-done="' + o.id + '">' + (done ? 'رجّعه جديد' : 'اتنفذ') + '</button>'
+      + '<button class="del" data-del="' + o.id + '">حذف</button>'
+      + '</div></div>';
+  }).join('');
+  $('#olist').querySelectorAll('[data-done]').forEach(b => b.addEventListener('click', async () => {
+    const id = b.dataset.done;
+    const cur = (orders.find(o => o.id === id) || {}).status;
+    b.disabled = true;
+    try {
+      await rpc('set_order_status', { p_pin: PIN, p_id: id, p_status: cur === 'done' ? 'new' : 'done' });
+      await loadOrders(true);
+    } catch (e) { b.disabled = false; alert('مش قادر يتحفظ — جرّب تاني'); }
+  }));
+  $('#olist').querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', async () => {
+    if (!confirm('تحذف الطلب ده خالص؟')) return;
+    b.disabled = true;
+    try {
+      await rpc('delete_order', { p_pin: PIN, p_id: b.dataset.del });
+      await loadOrders(true);
+    } catch (e) { b.disabled = false; alert('مش قادر يتحذف — جرّب تاني'); }
+  }));
+}
+
+async function loadOrders(quiet) {
+  try {
+    const d = await rpc('get_orders', { p_pin: PIN });
+    orders = Array.isArray(d) ? d : [];
+    paintOrders();
+    if (!quiet) setStatus('الطلبات اتحدّثت', 'ok');
+  } catch (e) {
+    if (!quiet) { $('#ocount').textContent = 'مش قادر أحمّل الطلبات'; }
+    $('#olist').innerHTML = '<div class="o-empty">مش قادر أحمّل الطلبات دلوقتي — دوس «تحديث».</div>';
+  }
+}
+$('#orefresh').addEventListener('click', () => loadOrders(false));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) loadOrders(true); });
+
+/* ---- catalog overrides (signed; public read) ---- */
 const OV_URL = 'https://api.restful-api.dev/objects/ff808181a2289a8e01a284e84c061d3e';
 const PRIV = {"key_ops":["sign"],"ext":true,"kty":"EC","x":"tOPwjR9akwXksMwDOn01BSS4vRJSq_EpUhk_ixOl5ho","y":"et5wSXiAYdsBr3sKOgNkH2iE7VMG4jDTmF10crhfT_s","crv":"P-256","d":"Dm80cRt4Z6KYZrDhLNKEb2rUGkBH35FiTVBr6NCqm2U"};
 const LS = 'dg_ov_admin_v1';
 let state = { products: [], ov: { hidden: [], prices: {} }, sections: [] };
-
-const $ = s => document.querySelector(s);
-function setStatus(msg, cls) { const e = $('#status'); e.textContent = msg; e.className = cls || ''; }
 
 async function sign(payload) {
   const key = await crypto.subtle.importKey('jwk', PRIV, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
@@ -97,7 +222,7 @@ function paint() {
     const sec = (state.sections.find(s => s.id === p.section) || {}).name || p.section;
     return '<div class="row' + (h ? ' hid' : '') + '" data-id="' + p.id + '">'
       + '<div class="nm">' + p.name + '<div class="sec">' + sec + '</div></div>'
-      + '<div class="ctl"><input type="number" inputmode="numeric" value="' + price + '" data-price="' + p.id + '">'
+      + '<div class="ctl"><input type="number" inputmode="numeric" value="' + (price == null ? '' : price) + '" data-price="' + p.id + '">'
       + '<button data-tog="' + p.id + '" class="' + (h ? 'off' : '') + '">' + (h ? 'مخفي' : 'ظاهر') + '</button></div>'
       + '</div>';
   }).join('');
@@ -113,7 +238,7 @@ function paint() {
       const id = inp.dataset.price;
       const v = parseInt(inp.value, 10);
       const orig = (state.products.find(p => p.id === id) || {}).price;
-      if (!v || v <= 0) { inp.value = orig; return; }
+      if (!v || v <= 0) { inp.value = orig == null ? '' : orig; return; }
       state.ov.prices = state.ov.prices || {};
       if (v === orig) delete state.ov.prices[id]; else state.ov.prices[id] = v;
       save();
@@ -124,6 +249,7 @@ function paint() {
 }
 
 (async () => {
+  loadOrders(true);
   try {
     const [p, ov] = await Promise.all([fetch('/products.json', { cache: 'no-store' }).then(r => r.json()), loadOv()]);
     state.products = p.products;
