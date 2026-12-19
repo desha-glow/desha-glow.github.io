@@ -92,6 +92,17 @@
     </div>
     <p class="hint">كل طلب جاي من الموقع بيظهر هنا: مين طلبه، إيه المنتج، اللون والمقاس، رقمه وعنوانه، ووقت الطلب.</p>
     <div id="olist"></div>
+
+    <div class="divider"></div>
+    <h1>مستقبلو الطلبات على تليجرام</h1>
+    <p class="hint">الطلبات بتتبعت على تليجرام للأرقام اللي هنا بس. عشان تضيف حد: خليه يفتح البوت @desha_glow_orders_bot ويبعت /start، هيوصله الـ ID بتاعه، وحطّه هنا.</p>
+    <form id="rform" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+      <input id="rid" inputmode="numeric" placeholder="chat ID" required style="flex:1;min-width:150px">
+      <input id="rlabel" placeholder="الاسم" style="flex:1;min-width:110px">
+      <button type="submit">إضافة</button>
+    </form>
+    <div id="rstatus" class="ost"></div>
+    <div id="rlist"></div>
   </div>
 
   <div class="divider"></div>
@@ -259,8 +270,54 @@ $('#lform').addEventListener('submit', async ev => {
 });
 
 $('#ologout').addEventListener('click', () => { showLogin(''); setL('خرجت.', ''); });
-$('#orefresh').addEventListener('click', () => loadOrders(false));
+$('#orefresh').addEventListener('click', () => { loadOrders(false); loadRecipients(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && session) loadOrders(true); });
+
+/* ---- telegram order recipients (admin-only table) ---- */
+let recipients = [];
+
+async function loadRecipients() {
+  try {
+    const rows = await api('tg_recipients?select=chat_id,label,added_at&order=added_at.asc') || [];
+    recipients = rows;
+    paintRecipients();
+  } catch (e) {
+    const el = $('#rstatus'); if (el) el.textContent = 'مش قادر أحمّل قائمة المستقبلين';
+  }
+}
+
+function paintRecipients() {
+  const box = $('#rlist');
+  if (!box) return;
+  box.innerHTML = recipients.length ? recipients.map(r =>
+    '<div class="row"><div class="nm">' + esc(r.label || 'بدون اسم') + '<div class="sec">' + r.chat_id + '</div></div>'
+    + '<div class="ctl"><button class="off" data-del="' + r.chat_id + '">حذف</button></div></div>').join('')
+    : '<div class="o-empty">مفيش حد مضاف لسه.</div>';
+  box.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', async () => {
+    if (!confirm('تحذف الرقم ده من مستقبلي الطلبات؟')) return;
+    try {
+      await api('tg_recipients?chat_id=eq.' + b.dataset.del, { method: 'DELETE', headers: { 'Prefer': 'return=minimal' } });
+      await loadRecipients();
+    } catch (e) { $('#rstatus').textContent = 'مش قادر أحذف — جرّب تاني'; }
+  }));
+}
+
+const rform = $('#rform');
+if (rform) rform.addEventListener('submit', async e => {
+  e.preventDefault();
+  const id = ($('#rid').value || '').trim();
+  const label = ($('#rlabel').value || '').trim();
+  if (!/^[0-9]{5,20}$/.test(id)) { $('#rstatus').textContent = 'الـ ID لازم يكون أرقام بس'; return; }
+  try {
+    await api('tg_recipients', { method: 'POST', headers: { 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ chat_id: Number(id), label: label || null }) });
+    $('#rid').value = ''; $('#rlabel').value = '';
+    $('#rstatus').textContent = 'اتضاف ✓';
+    await loadRecipients();
+  } catch (e) {
+    $('#rstatus').textContent = 'مش قادر يضيف — يمكن الرقم متضاف قبل كده';
+  }
+});
 
 /* ---- catalog overrides (Supabase, admin-only write) ---- */
 let state = { products: [], ov: { hidden: [], prices: {} }, sections: [] };
@@ -342,7 +399,7 @@ function paint() {
 
 (async () => {
   const signedIn = !!restoreSession();
-  if (signedIn) { showOrders(); loadOrders(true); } else { showLogin(''); }
+  if (signedIn) { showOrders(); loadOrders(true); loadRecipients(); } else { showLogin(''); }
   try {
     const p = await fetch('/products.json', { cache: 'no-store' }).then(r => r.json());
     state.products = p.products;
