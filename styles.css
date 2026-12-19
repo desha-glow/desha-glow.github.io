@@ -180,3 +180,6 @@ body.ord-open{overflow:hidden}
 .ord-done h3{margin:0 0 6px;color:var(--plum);font-size:17px}
 .ord-done p{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.7}
 .ord-later{display:block;width:100%;margin-top:8px;background:#F1E3DE;color:var(--plum);border:0;border-radius:14px;padding:12px;font-weight:800;font-size:14px}
+
+.card-body{cursor:pointer}
+.badge-pics{pointer-events:none}
