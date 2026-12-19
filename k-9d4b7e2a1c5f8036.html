@@ -53,6 +53,14 @@
   .o-acts .del{background:#F1E3DE;color:#9B2C2C}
   .o-empty{background:#fff;border:1px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--muted);font-size:13px}
   .divider{height:1px;background:var(--line);margin:22px 0 4px}
+  #ologin{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;margin-bottom:14px}
+  #ologin h1{margin-top:0}
+  #lform{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+  #lform input{font:inherit;font-size:14px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);direction:ltr;text-align:left}
+  #lform button{margin-top:4px}
+  .ost{font-size:12.5px;font-weight:700;margin:6px 0}
+  .ost.ok{color:#1B6B3A}
+  .ost.err{color:#9B2C2C}
 </style>
 </head>
 <body>
@@ -62,13 +70,29 @@
     <div class="sub">Your Beauty, Your Signature</div>
   </header>
 
-  <h1>الطلبات</h1>
-  <p class="hint">كل طلب جاي من الموقع بيظهر هنا: مين طلبه، إيه المنتج، اللون والمقاس، رقمه وعنوانه، ووقت الطلب.</p>
-  <div class="obar">
-    <span class="cnt" id="ocount">…</span>
-    <button id="orefresh" type="button">تحديث</button>
+  <div id="ologin">
+    <h1>دخول الأدمن</h1>
+    <p class="hint">الصفحة دي محتاجة تسجيل دخول بحساب الأدمن. مفيش أي مفتاح جوّه الصفحة، والبيانات بتتقرا من السيرفر بعد تسجيل الدخول بس.</p>
+    <div id="lstatus"></div>
+    <form id="lform" autocomplete="on">
+      <input type="email" id="lemail" name="email" placeholder="الإيميل" autocomplete="username" required>
+      <input type="password" id="lpass" name="password" placeholder="الباسورد" autocomplete="current-password" required>
+      <button type="submit" id="lbtn">دخول</button>
+    </form>
   </div>
-  <div id="olist"></div>
+
+  <div id="owrap" hidden>
+    <div class="obar">
+      <h1 style="margin:0">الطلبات</h1>
+      <span style="display:flex;gap:8px;align-items:center">
+        <span class="cnt" id="ocount">…</span>
+        <button id="orefresh" type="button">تحديث</button>
+        <button id="ologout" type="button" class="off">خروج</button>
+      </span>
+    </div>
+    <p class="hint">كل طلب جاي من الموقع بيظهر هنا: مين طلبه، إيه المنتج، اللون والمقاس، رقمه وعنوانه، ووقت الطلب.</p>
+    <div id="olist"></div>
+  </div>
 
   <div class="divider"></div>
   <h1>الكتالوج</h1>
@@ -78,20 +102,23 @@
   <p class="foot">الصفحة دي خاصة ومش متوصّلة من الموقع.<br>لو حصلت مشكلة، آخر نسخة محفوظة بتظهر تلقائي في المرة الجاية.</p>
 </div>
 <script>
-/* ---- orders (Supabase) ---- */
+/* ---- orders: admin session via Supabase Auth (no key in the page) ---- */
 const SB_URL = 'https://zxqhpwutinfineuldsuf.supabase.co';
 const SB_KEY = 'sb_publishable_Y3oxB3bDqNMJyzjyuyJszA_kR2WMhgw';
-const PIN = '5aaf01758840d67c72fabdf065a31e7a';
+const TOKEN_KEY = 'dg_admin_session_v1';
 
 const $ = s => document.querySelector(s);
 const ar = n => n.toLocaleString('ar-EG');
+let session = null;
+let orders = [];
+
 function setStatus(msg, cls) { const e = $('#status'); e.textContent = msg; e.className = cls || ''; }
+function setL(msg, cls) { const e = $('#lstatus'); e.textContent = msg || ''; e.className = 'ost' + (cls ? ' ' + cls : ''); }
 
 function when(iso) {
   const d = new Date(iso);
-  try {
-    return d.toLocaleString('ar-EG', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' });
-  } catch (e) { return d.toLocaleString(); }
+  try { return d.toLocaleString('ar-EG', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }); }
+  catch (e) { return d.toLocaleString(); }
 }
 function waNum(p) {
   const d = (p || '').replace(/[^\d]/g, '');
@@ -101,16 +128,59 @@ function waNum(p) {
 }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
-let orders = [];
+function saveSession(s) { session = s; try { sessionStorage.setItem(TOKEN_KEY, JSON.stringify(s)); } catch (e) {} }
+function clearSession() { session = null; try { sessionStorage.removeItem(TOKEN_KEY); } catch (e) {} }
+function restoreSession() { try { const raw = sessionStorage.getItem(TOKEN_KEY); if (raw) { session = JSON.parse(raw); return session; } } catch (e) {} return null; }
 
-async function rpc(fn, body) {
-  const r = await fetch(SB_URL + '/rest/v1/rpc/' + fn, {
-    method: 'POST',
-    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify(body)
+async function signIn(email, password) {
+  const r = await fetch(SB_URL + '/auth/v1/token?grant_type=password', {
+    method: 'POST', headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password })
   });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error_description || j.msg || ('http ' + r.status));
+  saveSession({ access_token: j.access_token, refresh_token: j.refresh_token,
+    expires_at: Date.now() + ((j.expires_in || 3600) * 1000) - 60000, email: (j.user && j.user.email) || email });
+  return session;
+}
+
+async function refreshSession() {
+  if (!session || !session.refresh_token) return false;
+  const r = await fetch(SB_URL + '/auth/v1/token?grant_type=refresh_token', {
+    method: 'POST', headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ refresh_token: session.refresh_token })
+  });
+  if (!r.ok) return false;
+  const j = await r.json().catch(() => ({}));
+  if (!j.access_token) return false;
+  saveSession({ access_token: j.access_token, refresh_token: j.refresh_token || session.refresh_token,
+    expires_at: Date.now() + ((j.expires_in || 3600) * 1000) - 60000, email: session.email });
+  return true;
+}
+
+async function api(path, opts) {
+  if (!session) throw new Error('no session');
+  if (Date.now() > (session.expires_at || 0)) { if (!(await refreshSession())) throw new Error('expired'); }
+  const headers = Object.assign({
+    'apikey': SB_KEY, 'Authorization': 'Bearer ' + session.access_token, 'Content-Type': 'application/json'
+  }, (opts && opts.headers) || {});
+  const r = await fetch(SB_URL + '/rest/v1/' + path, Object.assign({}, opts, { headers }));
+  if (r.status === 401) { if (await refreshSession()) return api(path, opts); throw new Error('unauthorized'); }
   if (!r.ok) throw new Error('http ' + r.status);
-  return r.json();
+  const txt = await r.text();
+  return txt ? JSON.parse(txt) : null;
+}
+
+function showLogin(msg) {
+  clearSession();
+  $('#owrap').hidden = true;
+  $('#ologin').hidden = false;
+  if (msg) setL(msg, 'err');
+}
+
+function showOrders() {
+  $('#ologin').hidden = true;
+  $('#owrap').hidden = false;
 }
 
 function paintOrders() {
@@ -144,7 +214,7 @@ function paintOrders() {
     const cur = (orders.find(o => o.id === id) || {}).status;
     b.disabled = true;
     try {
-      await rpc('set_order_status', { p_pin: PIN, p_id: id, p_status: cur === 'done' ? 'new' : 'done' });
+      await api('orders?id=eq.' + encodeURIComponent(id), { method: 'PATCH', headers: { 'Prefer': 'return=minimal' }, body: JSON.stringify({ status: cur === 'done' ? 'new' : 'done' }) });
       await loadOrders(true);
     } catch (e) { b.disabled = false; alert('مش قادر يتحفظ — جرّب تاني'); }
   }));
@@ -152,7 +222,7 @@ function paintOrders() {
     if (!confirm('تحذف الطلب ده خالص؟')) return;
     b.disabled = true;
     try {
-      await rpc('delete_order', { p_pin: PIN, p_id: b.dataset.del });
+      await api('orders?id=eq.' + encodeURIComponent(b.dataset.del), { method: 'DELETE', headers: { 'Prefer': 'return=minimal' } });
       await loadOrders(true);
     } catch (e) { b.disabled = false; alert('مش قادر يتحذف — جرّب تاني'); }
   }));
@@ -160,17 +230,35 @@ function paintOrders() {
 
 async function loadOrders(quiet) {
   try {
-    const d = await rpc('get_orders', { p_pin: PIN });
+    const d = await api('orders?select=*&order=created_at.desc&limit=200');
     orders = Array.isArray(d) ? d : [];
     paintOrders();
     if (!quiet) setStatus('الطلبات اتحدّثت', 'ok');
   } catch (e) {
+    if (/unauthorized|expired|no session/.test(String(e.message))) { showLogin('الجلسة خلصت — سجّل دخول تاني'); return; }
     if (!quiet) { $('#ocount').textContent = 'مش قادر أحمّل الطلبات'; }
     $('#olist').innerHTML = '<div class="o-empty">مش قادر أحمّل الطلبات دلوقتي — دوس «تحديث».</div>';
   }
 }
+
+$('#lform').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const btn = $('#lbtn');
+  btn.disabled = true; setL('بيدخل…');
+  try {
+    await signIn($('#lemail').value.trim(), $('#lpass').value);
+    $('#lpass').value = '';
+    setL('');
+    showOrders();
+    await loadOrders(false);
+  } catch (e) {
+    setL('الإيميل أو الباسورد غلط', 'err');
+  } finally { btn.disabled = false; }
+});
+
+$('#ologout').addEventListener('click', () => { showLogin(''); setL('خرجت.', ''); });
 $('#orefresh').addEventListener('click', () => loadOrders(false));
-document.addEventListener('visibilitychange', () => { if (!document.hidden) loadOrders(true); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && session) loadOrders(true); });
 
 /* ---- catalog overrides (signed; public read) ---- */
 const OV_URL = 'https://api.restful-api.dev/objects/ff808181a2289a8e01a284e84c061d3e';
@@ -249,7 +337,7 @@ function paint() {
 }
 
 (async () => {
-  loadOrders(true);
+  if (restoreSession()) { showOrders(); loadOrders(true); } else { showLogin(''); }
   try {
     const [p, ov] = await Promise.all([fetch('/products.json', { cache: 'no-store' }).then(r => r.json()), loadOv()]);
     state.products = p.products;
