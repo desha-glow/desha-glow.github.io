@@ -262,6 +262,7 @@ $('#lform').addEventListener('submit', async ev => {
     setL('');
     showOrders();
     await loadOrders(false);
+    await loadRecipients();
     state.ov = await loadOv();
     paint();
   } catch (e) {
