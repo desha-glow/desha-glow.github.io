@@ -78,7 +78,7 @@
     <p class="hero-kicker">كتالوج</p>
     <h1>DÉSHA GLOW</h1>
     <p class="hero-tag">عطور · سكن كير · شنط · أحذية</p>
-    <p class="hero-note">اختار المنتج، شوف كل الصور والألوان، واطلب على واتساب.</p>
+    <p class="hero-note">اختار المنتج، شوف الصور والألوان، ودوس «اطلب» — طلبك يوصلنا في ثانية.</p>
   </section>
 
   <div class="result-line"><span id="count"></span></div>
@@ -110,7 +110,38 @@
   <div class="lb-foot">
     <div class="lb-price" id="lbPrice"></div>
     <div class="lb-dots" id="lbDots"></div>
-    <a id="lbOrder" class="lb-order" href="#">اطلب المنتج ده</a>
+    <button id="lbOrder" class="lb-order" type="button">اطلب المنتج ده</button>
+  </div>
+</div>
+
+<div id="ord" class="ord" hidden>
+  <div class="ord-sheet" role="dialog" aria-modal="true" aria-labelledby="ordTitle">
+    <button id="ordX" class="ord-x" type="button" aria-label="إغلاق">✕</button>
+    <div class="ord-top">
+      <img id="ordImg" alt="" width="64" height="80">
+      <div class="ord-meta">
+        <h2 id="ordTitle"></h2>
+        <div id="ordPrice" class="ord-price"></div>
+      </div>
+    </div>
+    <form id="ordForm" novalidate>
+      <label class="ord-f"><span>الاسم</span><input id="ordName" type="text" autocomplete="name" placeholder="اسمك"></label>
+      <label class="ord-f"><span>رقم واتساب</span><input id="ordPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr"></label>
+      <label class="ord-f"><span>العنوان</span><textarea id="ordAddr" rows="2" placeholder="المحافظة، المدينة، الشارع، رقم العمارة"></textarea></label>
+      <div id="ordColorWrap" hidden><label class="ord-f"><span>اللون</span><select id="ordColor"></select></label></div>
+      <div id="ordSizeWrap" hidden><label class="ord-f"><span>المقاس</span><select id="ordSize"></select></label></div>
+      <label class="ord-f"><span>ملاحظات (اختياري)</span><input id="ordNote" type="text" placeholder="أي حاجة تحب تقولها"></label>
+      <p id="ordErr" class="ord-err" hidden></p>
+      <button id="ordSend" class="ord-send" type="submit">أرسل الطلب</button>
+      <p class="ord-fine">بعد ما تبعت، بنكلمك على واتساب نأكد الطلب والتوصيل.</p>
+    </form>
+    <div id="ordDone" class="ord-done" hidden>
+      <div id="ordCheck" class="ord-check">✓</div>
+      <h3>وصلنا طلبك</h3>
+      <p id="ordDoneTxt"></p>
+      <a id="ordWa" class="ord-send" href="#" target="_blank" rel="noopener">ابعت نفس الطلب على واتساب</a>
+      <button id="ordClose2" class="ord-later" type="button">تمام، اقفل</button>
+    </div>
   </div>
 </div>
 
