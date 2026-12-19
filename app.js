@@ -191,8 +191,7 @@ async function submitOrder(e) {
     customer_name: name,
     phone,
     address,
-    note: note || null,
-    product_image: (p.images && p.images[0]) ? (location.origin + '/' + encodeURI(p.images[0])) : null
+    note: note || null
   };
   el('#ordSend').disabled = true;
   el('#ordSend').textContent = 'بيتبعت…';
