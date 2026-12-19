@@ -1,8 +1,13 @@
-const state = { section: 'all', q: '', data: null };
+const state = { section: 'all', q: '', data: null, pending: null };
+
+/* ---- order store (Supabase, public read blocked; insert-only for visitors) ---- */
+const SB_URL = 'https://zxqhpwutinfineuldsuf.supabase.co';
+const SB_KEY = 'sb_publishable_Y3oxB3bDqNMJyzjyuyJszA_kR2WMhgw';
 
 const el = (s, r = document) => r.querySelector(s);
 const fmt = n => n.toLocaleString('ar-EG');
 const money = (p, cur) => `${fmt(p)} ${cur}`;
+const plainPrice = p => p.priceNote ? p.priceNote : (typeof p.price === 'number' ? money(p.price, state.data.brand.currency) : 'عند الطلب');
 
 function priceHTML(p, cur) {
   const old = p.oldPrice ? `<span class="p-old">${money(p.oldPrice, cur)}</span>` : '';
@@ -15,18 +20,19 @@ function cardHTML(p, secName, cur) {
     ...(p.colors || []).map(c => `<span class="opt">${c}</span>`),
     ...(p.sizes || []).map(s => `<span class="opt size">${s}</span>`)
   ].join('');
-  return `<button class="card" data-id="${p.id}" aria-label="${p.name}">
-    <div class="card-img">
+  return `<article class="card" data-id="${p.id}">
+    <div class="card-img" data-act="order" data-id="${p.id}" role="button" tabindex="0" aria-label="اطلب ${p.name}">
       <img src="${p.images[0]}" alt="${p.name}" loading="lazy" decoding="async">
       <span class="badge-sec">${secName}</span>
-      <span class="badge-pics">${fmt(p.images.length)} صور</span>
+      <button class="badge-pics" type="button" data-act="pics" data-id="${p.id}" aria-label="صور ${p.name}">${fmt(p.images.length)} صور</button>
     </div>
     <div class="card-body">
       <h3 class="card-name">${p.name}</h3>
       <div class="card-price">${priceHTML(p, cur)}</div>
       ${opts ? `<div class="card-opts">${opts}</div>` : ''}
+      <button class="btn-order" type="button" data-act="order" data-id="${p.id}">اطلب</button>
     </div>
-  </button>`;
+  </article>`;
 }
 
 function matches(p, secName, q) {
@@ -47,7 +53,6 @@ function render() {
   el('#count').textContent = list.length
     ? `${fmt(list.length)} منتج${state.section === 'all' ? '' : ' في ' + secOf(state.section)}`
     : '';
-  document.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => openLB(c.dataset.id)));
 }
 
 function buildChips() {
@@ -101,16 +106,143 @@ function closeLB() {
   lb.p = null;
 }
 
+/* ---- order form ---- */
+function orderText(p, o) {
+  const lines = [
+    `طلب: ${p.name}`,
+    o.color ? `اللون: ${o.color}` : '',
+    o.size ? `المقاس: ${o.size}` : '',
+    `السعر: ${plainPrice(p)}`,
+    `الاسم: ${o.customer_name}`,
+    `الرقم: ${o.phone}`,
+    `العنوان: ${o.address}`,
+    o.note ? `ملاحظات: ${o.note}` : ''
+  ].filter(Boolean);
+  return lines.join('\n');
+}
+
+function openOrder(id) {
+  const p = state.data.products.find(x => x.id === id);
+  if (!p) return;
+  state.pending = p;
+  el('#ordImg').src = p.images[0];
+  el('#ordImg').alt = p.name;
+  el('#ordTitle').textContent = p.name;
+  el('#ordPrice').textContent = plainPrice(p);
+  const cw = el('#ordColorWrap'), sw = el('#ordSizeWrap');
+  if (p.colors && p.colors.length) {
+    el('#ordColor').innerHTML = p.colors.map(c => `<option>${c}</option>`).join('');
+    cw.hidden = false;
+  } else { cw.hidden = true; }
+  if (p.sizes && p.sizes.length) {
+    el('#ordSize').innerHTML = p.sizes.map(s => `<option>${s}</option>`).join('');
+    sw.hidden = false;
+  } else { sw.hidden = true; }
+  el('#ordErr').hidden = true;
+  el('#ordForm').hidden = false;
+  el('#ordDone').hidden = true;
+  el('#ordSend').disabled = false;
+  el('#ordSend').textContent = 'أرسل الطلب';
+  el('#ord').hidden = false;
+  document.body.classList.add('ord-open');
+  setTimeout(() => { try { el('#ordName').focus(); } catch (e) {} }, 120);
+}
+
+function closeOrder() {
+  el('#ord').hidden = true;
+  document.body.classList.remove('ord-open');
+  state.pending = null;
+}
+
+function orderDone(p, o, failed) {
+  const wa = state.data.brand.whatsapp;
+  const href = wa + (wa.includes('?') ? '&' : '?') + 'text=' + encodeURIComponent(orderText(p, o));
+  el('#ordForm').hidden = true;
+  el('#ordDone').hidden = false;
+  el('#ordWa').href = href;
+  el('#ordDoneTxt').textContent = failed
+    ? 'مش قادرين نسجل الطلب دلوقتي، بس طلبك جاهز — دوس تحت وابعته على واتساب ومش هيتوه.'
+    : 'طلبك اتسجل باسم ' + o.customer_name + '. بنكلمك على واتساب نأكد التفاصيل والتوصيل.';
+  el('#ordCheck').textContent = failed ? '!' : '✓';
+  el('#ordCheck').className = 'ord-check' + (failed ? ' warn' : '');
+}
+
+async function submitOrder(e) {
+  e.preventDefault();
+  const p = state.pending;
+  if (!p) return;
+  const name = el('#ordName').value.trim();
+  const phone = el('#ordPhone').value.trim().replace(/[^\d+]/g, '');
+  const address = el('#ordAddr').value.trim();
+  const note = el('#ordNote').value.trim();
+  const err = m => { const x = el('#ordErr'); x.textContent = m; x.hidden = false; };
+  el('#ordErr').hidden = true;
+  if (name.length < 2) return err('اكتب اسمك الأول');
+  if (!/^(\+?20)?0?1[0125]\d{8}$/.test(phone)) return err('رقم الواتساب مش مظبوط — اكتبه زي 01xxxxxxxxx');
+  if (address.length < 6) return err('اكتب العنوان بالتفصيل (المحافظة، المدينة، الشارع)');
+  const color = el('#ordColorWrap').hidden ? null : el('#ordColor').value;
+  const size = el('#ordSizeWrap').hidden ? null : el('#ordSize').value;
+  const o = {
+    product_id: p.id,
+    product_name: p.name,
+    price: (typeof p.price === 'number' ? p.price : null),
+    price_label: plainPrice(p),
+    color, size,
+    customer_name: name,
+    phone,
+    address,
+    note: note || null
+  };
+  el('#ordSend').disabled = true;
+  el('#ordSend').textContent = 'بيتبعت…';
+  try {
+    const r = await fetch(SB_URL + '/rest/v1/orders', {
+      method: 'POST',
+      headers: {
+        'apikey': SB_KEY,
+        'Authorization': 'Bearer ' + SB_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify(o)
+    });
+    if (!r.ok) throw new Error('http ' + r.status);
+    orderDone(p, o, false);
+  } catch (ex) {
+    orderDone(p, o, true);
+  }
+}
+
 function wire() {
   el('#lbClose').addEventListener('click', closeLB);
   el('#lbPrev').addEventListener('click', () => step(-1));
   el('#lbNext').addEventListener('click', () => step(1));
   el('#lb').addEventListener('click', e => { if (e.target.id === 'lb') closeLB(); });
+  el('#lbOrder').addEventListener('click', () => { const id = lb.p && lb.p.id; closeLB(); if (id) openOrder(id); });
+  el('#ordX').addEventListener('click', closeOrder);
+  el('#ordClose2').addEventListener('click', closeOrder);
+  el('#ord').addEventListener('click', e => { if (e.target.id === 'ord') closeOrder(); });
+  el('#ordForm').addEventListener('submit', submitOrder);
   document.addEventListener('keydown', e => {
+    if (!el('#ord').hidden && e.key === 'Escape') closeOrder();
     if (el('#lb').hidden) return;
     if (e.key === 'Escape') closeLB();
     if (e.key === 'ArrowLeft') step(1);
     if (e.key === 'ArrowRight') step(-1);
+  });
+  el('#grid').addEventListener('click', e => {
+    const t = e.target.closest('[data-act]');
+    if (!t) return;
+    e.preventDefault();
+    if (t.dataset.act === 'order') openOrder(t.dataset.id);
+    else if (t.dataset.act === 'pics') openLB(t.dataset.id);
+  });
+  el('#grid').addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const t = e.target.closest('[data-act="order"]');
+    if (!t) return;
+    e.preventDefault();
+    openOrder(t.dataset.id);
   });
   let x0 = null;
   el('#lb').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
@@ -170,9 +302,7 @@ fetch('products.json')
     const ov = await ovLoad();
     state.data = ovApply(d, ov);
     const wa = d.brand.whatsapp;
-    ['#waTop', '#waFoot', '#lbOrder'].forEach(s => el(s).href = wa);
-    el('#lbOrder').target = '_blank';
-    el('#lbOrder').rel = 'noopener';
+    ['#waTop', '#waFoot'].forEach(s => el(s).href = wa);
     buildChips(); render(); wire();
   })
   .catch(err => {
