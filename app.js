@@ -21,12 +21,12 @@ function cardHTML(p, secName, cur) {
     ...(p.sizes || []).map(s => `<span class="opt size">${s}</span>`)
   ].join('');
   return `<article class="card" data-id="${p.id}">
-    <div class="card-img" data-act="order" data-id="${p.id}" role="button" tabindex="0" aria-label="اطلب ${p.name}">
+    <div class="card-img" data-act="pics" data-id="${p.id}" role="button" tabindex="0" aria-label="صور ${p.name}">
       <img src="${p.images[0]}" alt="${p.name}" loading="lazy" decoding="async">
       <span class="badge-sec">${secName}</span>
-      <button class="badge-pics" type="button" data-act="pics" data-id="${p.id}" aria-label="صور ${p.name}">${fmt(p.images.length)} صور</button>
+      <span class="badge-pics">${fmt(p.images.length)} صور</span>
     </div>
-    <div class="card-body">
+    <div class="card-body" data-act="pics" data-id="${p.id}" role="button" tabindex="0" aria-label="شوف ${p.name}">
       <h3 class="card-name">${p.name}</h3>
       <div class="card-price">${priceHTML(p, cur)}</div>
       ${opts ? `<div class="card-opts">${opts}</div>` : ''}
@@ -239,10 +239,11 @@ function wire() {
   });
   el('#grid').addEventListener('keydown', e => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
-    const t = e.target.closest('[data-act="order"]');
-    if (!t) return;
+    const t = e.target.closest('[data-act]');
+    if (!t || t.tagName === 'BUTTON' && t.dataset.act === 'order') return;
     e.preventDefault();
-    openOrder(t.dataset.id);
+    if (t.dataset.act === 'order') openOrder(t.dataset.id);
+    else openLB(t.dataset.id);
   });
   let x0 = null;
   el('#lb').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
