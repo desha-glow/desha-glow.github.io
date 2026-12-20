@@ -516,21 +516,20 @@
    "id": "bag-fendi-tote",
    "name": "شنطة توتة منسوجة FENDI ROMA",
    "section": "bags",
-   "price": null,
+   "price": 250,
    "colors": [
     "بيج"
    ],
    "desc": "توتة منسوجة بإيشارب حرير، مكتوب عليها FENDI ROMA.",
    "images": [
     "bg01.webp"
-   ],
-   "priceNote": "عند الطلب"
+   ]
   },
   {
    "id": "bag-miu-studded",
    "name": "شنطة توتة منسوجة مسمّرة",
    "section": "bags",
-   "price": null,
+   "price": 250,
    "colors": [
     "بيج",
     "أسود",
@@ -553,8 +552,7 @@
     "bg23.webp",
     "bg24.webp",
     "bg25.webp"
-   ],
-   "priceNote": "عند الطلب"
+   ]
   },
   {
    "id": "bag-mini-scarf",
