@@ -1,0 +1,24 @@
+name: unpack-batch
+on:
+  push:
+    paths:
+      - 'batch7.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip batch
+        run: |
+          unzip -o batch7.zip -d .
+          rm -f batch7.zip
+      - name: Commit files
+        run: |
+          git config user.name "desha-glow bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Add batch-7 product images and catalog" || echo "no changes"
+          git push
