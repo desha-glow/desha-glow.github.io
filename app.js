@@ -1,4 +1,4 @@
-const state = { section: 'all', q: '', data: null, pending: null };
+const state = { section: 'all', q: '', data: null, pending: null, qty: 1 };
 
 /* ---- order store (Supabase, public read blocked; insert-only for visitors) ---- */
 const SB_URL = 'https://zxqhpwutinfineuldsuf.supabase.co';
@@ -8,6 +8,39 @@ const el = (s, r = document) => r.querySelector(s);
 const fmt = n => n.toLocaleString('ar-EG');
 const money = (p, cur) => `${fmt(p)} ${cur}`;
 const plainPrice = p => p.priceNote ? p.priceNote : (typeof p.price === 'number' ? money(p.price, state.data.brand.currency) : 'عند الطلب');
+
+const arabicDigits = v => String(v || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+function sizePrice(size) {
+  const m = arabicDigits(size).match(/(\d+)\s*ج\.م/);
+  return m ? Number(m[1]) : null;
+}
+function pairPrice(p) {
+  if (!p.priceNote || !p.priceNote.includes('للاتنين')) return null;
+  const nums = arabicDigits(p.priceNote).match(/\d+/g);
+  return nums && nums.length > 1 ? Number(nums[1]) : null;
+}
+function unitPrice(p, size) {
+  return sizePrice(size) ?? (typeof p.price === 'number' ? p.price : null);
+}
+function orderTotal(p, qty, size) {
+  const unit = unitPrice(p, size);
+  if (unit === null) return null;
+  const pair = size ? null : pairPrice(p);
+  if (pair) return Math.floor(qty / 2) * pair + (qty % 2) * unit;
+  return unit * qty;
+}
+function selectedSize() {
+  return el('#ordSizeWrap').hidden ? null : el('#ordSize').value;
+}
+function paintOrderTotal() {
+  const p = state.pending;
+  if (!p) return;
+  el('#ordQty').textContent = fmt(state.qty);
+  const total = orderTotal(p, state.qty, selectedSize());
+  el('#ordTotal').innerHTML = total === null
+    ? '<span>الإجمالي</span><strong>هيتأكد على واتساب</strong>'
+    : `<span>إجمالي المنتجات (${fmt(state.qty)} قطعة)</span><strong>${money(total, state.data.brand.currency)}</strong><small>من غير رسوم التوصيل</small>`;
+}
 
 function priceHTML(p, cur) {
   const old = p.oldPrice ? `<span class="p-old">${money(p.oldPrice, cur)}</span>` : '';
@@ -29,6 +62,7 @@ function cardHTML(p, secName, cur) {
     <div class="card-body" data-act="pics" data-id="${p.id}" role="button" tabindex="0" aria-label="شوف ${p.name}">
       <h3 class="card-name">${p.name}</h3>
       <div class="card-price">${priceHTML(p, cur)}</div>
+      ${p.desc ? `<p class="card-desc">${p.desc}</p>` : ''}
       ${opts ? `<div class="card-opts">${opts}</div>` : ''}
       <button class="btn-order" type="button" data-act="order" data-id="${p.id}">اطلب</button>
     </div>
@@ -89,6 +123,11 @@ function paintLB() {
   const oldP = p.oldPrice ? ` <s style="opacity:.55">${money(p.oldPrice, cur)}</s>` : '';
   el('#lbPrice').innerHTML = p.priceNote ? p.priceNote + oldP
     : `${money(p.price, cur)}${oldP}`;
+  el('#lbDesc').textContent = p.desc || '';
+  el('#lbDesc').hidden = !p.desc;
+  const lbOpts = [...(p.colors || []), ...(p.sizes || [])];
+  el('#lbOpts').innerHTML = lbOpts.map(o => `<span>${o}</span>`).join('');
+  el('#lbOpts').hidden = !lbOpts.length;
   el('#lbDots').innerHTML = p.images.map((_, k) => `<button class="dot${k === i ? ' on' : ''}" data-k="${k}" aria-label="صورة ${k + 1}"></button>`).join('');
   document.querySelectorAll('.dot').forEach(d => d.addEventListener('click', () => { lb.i = +d.dataset.k; paintLB(); }));
   const single = p.images.length < 2;
@@ -112,7 +151,9 @@ function orderText(p, o) {
     `طلب: ${p.name}`,
     o.color ? `اللون: ${o.color}` : '',
     o.size ? `المقاس: ${o.size}` : '',
-    `السعر: ${plainPrice(p)}`,
+    `الكمية: ${o.quantity}`,
+    `سعر المنتج: ${plainPrice(p)}`,
+    o.total === null ? 'الإجمالي: هيتأكد على واتساب (من غير التوصيل)' : `إجمالي المنتجات: ${money(o.total, state.data.brand.currency)} (من غير التوصيل)`,
     `الاسم: ${o.customer_name}`,
     `الرقم: ${o.phone}`,
     `العنوان: ${o.address}`,
@@ -125,6 +166,7 @@ function openOrder(id) {
   const p = state.data.products.find(x => x.id === id);
   if (!p) return;
   state.pending = p;
+  state.qty = 1;
   el('#ordImg').src = p.images[0];
   el('#ordImg').alt = p.name;
   el('#ordTitle').textContent = p.name;
@@ -138,6 +180,7 @@ function openOrder(id) {
     el('#ordSize').innerHTML = p.sizes.map(s => `<option>${s}</option>`).join('');
     sw.hidden = false;
   } else { sw.hidden = true; }
+  paintOrderTotal();
   el('#ordErr').hidden = true;
   el('#ordForm').hidden = false;
   el('#ordDone').hidden = true;
@@ -181,17 +224,21 @@ async function submitOrder(e) {
   if (!/^(\+?20)?0?1[0125]\d{8}$/.test(phone)) return err('رقم الواتساب مش مظبوط — اكتبه زي 01xxxxxxxxx');
   if (address.length < 6) return err('اكتب العنوان بالتفصيل (المحافظة، المدينة، الشارع)');
   const color = el('#ordColorWrap').hidden ? null : el('#ordColor').value;
-  const size = el('#ordSizeWrap').hidden ? null : el('#ordSize').value;
+  const size = selectedSize();
+  const total = orderTotal(p, state.qty, size);
+  const orderNote = [`الكمية: ${state.qty}`, total === null ? 'الإجمالي: هيتأكد على واتساب' : `إجمالي المنتجات: ${total} ${state.data.brand.currency} من غير التوصيل`, note].filter(Boolean).join(' | ');
   const o = {
     product_id: p.id,
     product_name: p.name,
-    price: (typeof p.price === 'number' ? p.price : null),
+    price: total,
     price_label: plainPrice(p),
     color, size,
     customer_name: name,
     phone,
     address,
-    note: note || null
+    quantity: state.qty,
+    total,
+    note: orderNote
   };
   el('#ordSend').disabled = true;
   el('#ordSend').textContent = 'بيتبعت…';
@@ -204,7 +251,7 @@ async function submitOrder(e) {
         'Content-Type': 'application/json',
         'Prefer': 'return=minimal'
       },
-      body: JSON.stringify(o)
+      body: JSON.stringify((({ quantity, total, ...dbOrder }) => dbOrder)(o))
     });
     if (!r.ok) throw new Error('http ' + r.status);
     orderDone(p, o, false);
@@ -223,6 +270,9 @@ function wire() {
   el('#ordClose2').addEventListener('click', closeOrder);
   el('#ord').addEventListener('click', e => { if (e.target.id === 'ord') closeOrder(); });
   el('#ordForm').addEventListener('submit', submitOrder);
+  el('#ordQtyMinus').addEventListener('click', () => { state.qty = Math.max(1, state.qty - 1); paintOrderTotal(); });
+  el('#ordQtyPlus').addEventListener('click', () => { state.qty = Math.min(20, state.qty + 1); paintOrderTotal(); });
+  el('#ordSize').addEventListener('change', paintOrderTotal);
   document.addEventListener('keydown', e => {
     if (!el('#ord').hidden && e.key === 'Escape') closeOrder();
     if (el('#lb').hidden) return;

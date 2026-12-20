@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DÉSHA GLOW — عطور · سكن كير · شنط · أحذية</title>
-<meta name="description" content="DÉSHA GLOW — كتالوج عطور وسكن كير وشنط وأحذية. أسعار بالجنيه المصري والطلب عبر واتساب.">
+<title>DÉSHA GLOW — عطور · سكن كير · شنط</title>
+<meta name="description" content="DÉSHA GLOW — كتالوج عطور وسكن كير وشنط. أسعار بالجنيه المصري والطلب عبر واتساب.">
 <meta name="theme-color" content="#7C2C34">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,7 @@
   <div class="intro-in">
     <img class="intro-logo" src="brand-mark.webp" alt="DÉSHA GLOW — Perfumes · Skincare" width="760" height="760" fetchpriority="high" decoding="async">
     <p class="intro-tag">Your Beauty, Your Signature</p>
-    <p class="intro-cats">عطور · سكن كير · شنط · أحذية</p>
+    <p class="intro-cats">عطور · سكن كير · شنط</p>
     <button id="introBtn" class="intro-btn" type="button">تسوق الآن</button>
   </div>
 </div>
@@ -77,20 +77,38 @@
   <section class="hero">
     <p class="hero-kicker">كتالوج</p>
     <h1>DÉSHA GLOW</h1>
-    <p class="hero-tag">عطور · سكن كير · شنط · أحذية</p>
+    <p class="hero-tag">عطور · سكن كير · شنط</p>
     <p class="hero-note">اختار المنتج، شوف الصور والألوان، ودوس «اطلب» — طلبك يوصلنا في ثانية.</p>
   </section>
 
   <div class="result-line"><span id="count"></span></div>
   <section id="grid" class="grid" aria-live="polite"></section>
   <p id="empty" class="empty" hidden>مفيش منتج بالاسم ده. جرّب كلمة تانية أو اختار قسم تاني.</p>
+
+  <section class="info" aria-label="معلومات الطلب">
+    <div class="info-grid">
+      <article class="info-card"><h2>إزاي تطلب؟</h2><p>اختار المنتج واللون أو المقاس والكمية، وابعتلنا بياناتك. هنكلمك على واتساب لتأكيد الطلب قبل الشحن.</p></article>
+      <article class="info-card"><h2>التوصيل والدفع</h2><p>مناطق التوصيل ورسومه ومواعيده وطريقة الدفع بتتأكد معاك على واتساب قبل تأكيد الطلب، عشان تعرف الإجمالي النهائي قبل الشحن.</p></article>
+      <article class="info-card"><h2>الاستبدال والاسترجاع</h2><p>لو وصلك منتج فيه مشكلة أو مختلف عن طلبك، كلمنا على واتساب بصورة المنتج وهنراجع معاك الحل المناسب.</p></article>
+    </div>
+    <div class="faq">
+      <h2>أسئلة سريعة</h2>
+      <details><summary>السعر اللي شايفه شامل التوصيل؟</summary><p>لا، سعر المنتج ظاهر لوحده. رسوم التوصيل بتتحدد حسب العنوان وبتتأكد على واتساب قبل الشحن.</p></details>
+      <details><summary>أقدر أطلب أكتر من قطعة؟</summary><p>أيوه، اختار الكمية من نموذج الطلب. لو المنتج عليه عرض للقطعتين، الإجمالي هيتحسب بالعرض تلقائيًا.</p></details>
+      <details><summary>أعرف منين إن طلبي اتأكد؟</summary><p>بعد إرسال الطلب هنكلمك على واتساب لتأكيد المنتج والعنوان والإجمالي وموعد التوصيل.</p></details>
+    </div>
+  </section>
 </main>
 
 <footer class="site-foot">
   <div class="foot-brand">DÉSHA GLOW</div>
   <div class="foot-tag">Your Beauty, Your Signature</div>
   <div class="foot-links">
-    <a id="waFoot" href="#">واتساب</a>
+    <a id="waFoot" href="#" target="_blank" rel="noopener">واتساب</a>
+    <span>·</span>
+    <a href="https://www.instagram.com/deshaglow/" target="_blank" rel="noopener">انستجرام</a>
+    <span>·</span>
+    <a href="https://facebook.com/people/D%C3%A9sha-Glow/61597523107078/" target="_blank" rel="noopener">فيسبوك</a>
     <span>·</span>
     <a href="#top">فوق</a>
   </div>
@@ -109,6 +127,8 @@
   </div>
   <div class="lb-foot">
     <div class="lb-price" id="lbPrice"></div>
+    <p class="lb-desc" id="lbDesc"></p>
+    <div class="lb-opts" id="lbOpts"></div>
     <div class="lb-dots" id="lbDots"></div>
     <button id="lbOrder" class="lb-order" type="button">اطلب المنتج ده</button>
   </div>
@@ -130,6 +150,15 @@
       <label class="ord-f"><span>العنوان</span><textarea id="ordAddr" rows="2" placeholder="المحافظة، المدينة، الشارع، رقم العمارة"></textarea></label>
       <div id="ordColorWrap" hidden><label class="ord-f"><span>اللون</span><select id="ordColor"></select></label></div>
       <div id="ordSizeWrap" hidden><label class="ord-f"><span>المقاس</span><select id="ordSize"></select></label></div>
+      <div class="ord-qty-row">
+        <span>الكمية</span>
+        <div class="ord-qty" aria-label="اختيار الكمية">
+          <button id="ordQtyMinus" type="button" aria-label="تقليل الكمية">−</button>
+          <output id="ordQty" aria-live="polite">١</output>
+          <button id="ordQtyPlus" type="button" aria-label="زيادة الكمية">+</button>
+        </div>
+      </div>
+      <div class="ord-total" id="ordTotal" aria-live="polite"></div>
       <label class="ord-f"><span>ملاحظات (اختياري)</span><input id="ordNote" type="text" placeholder="أي حاجة تحب تقولها"></label>
       <p id="ordErr" class="ord-err" hidden></p>
       <button id="ordSend" class="ord-send" type="submit">أرسل الطلب</button>
