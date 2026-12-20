@@ -37,9 +37,57 @@ function paintOrderTotal() {
   if (!p) return;
   el('#ordQty').textContent = fmt(state.qty);
   const total = orderTotal(p, state.qty, selectedSize());
-  el('#ordTotal').innerHTML = total === null
-    ? '<span>الإجمالي</span><strong>هيتأكد على واتساب</strong>'
-    : `<span>إجمالي المنتجات (${fmt(state.qty)} قطعة)</span><strong>${money(total, state.data.brand.currency)}</strong><small>من غير رسوم التوصيل</small>`;
+  const station = el('#ordStation').value;
+  const ship = station ? shippingFee(station) : null;
+  const cur = state.data.brand.currency;
+  if (total === null) {
+    el('#ordTotal').innerHTML = `<span>الإجمالي</span><strong>هيتأكد على واتساب</strong>${ship !== null ? `<small>الشحن لمحطة ${station}: ${money(ship, cur)}</small>` : '<small>اختار أقرب محطة مترو لحساب الشحن</small>'}`;
+  } else if (ship === null) {
+    el('#ordTotal').innerHTML = `<span>إجمالي المنتجات (${fmt(state.qty)} قطعة)</span><strong>${money(total, cur)}</strong><small>اختار أقرب محطة مترو لحساب الشحن والإجمالي النهائي</small>`;
+  } else {
+    el('#ordTotal').innerHTML = `<span>المنتجات (${fmt(state.qty)} قطعة)</span><strong>${money(total, cur)}</strong><span>الشحن لمحطة ${station}</span><strong>${money(ship, cur)}</strong><span>الإجمالي النهائي</span><strong>${money(total + ship, cur)}</strong>`;
+  }
+}
+
+/* ---- metro delivery from Shubra El Khaima ---- */
+const METRO_LINES = [
+  { name: 'الخط الأول', stations: ['حلوان','عين حلوان','جامعة حلوان','وادي حوف','حدائق حلوان','المعصرة','طرة الأسمنت','كوتسيكا','طرة البلد','ثكنات المعادي','المعادي','حدائق المعادي','دار السلام','الزهراء','مار جرجس','الملك الصالح','السيدة زينب','سعد زغلول','السادات','ناصر','عرابي','الشهداء','غمرة','الدمرداش','منشية الصدر','كوبري القبة','حمامات القبة','سراي القبة','حدائق الزيتون','حلمية الزيتون','المطرية','عين شمس','عزبة النخل','المرج','المرج الجديدة'] },
+  { name: 'الخط الثاني', stations: ['شبرا الخيمة','كلية الزراعة','المظلات','الخلفاوي','سانت تريزا','روض الفرج','مسرة','الشهداء','العتبة','محمد نجيب','السادات','الأوبرا','الدقي','البحوث','جامعة القاهرة','فيصل','الجيزة','أم المصريين','ساقية مكي','المنيب'] },
+  { name: 'الخط الثالث', stations: ['عدلي منصور','الهايكستب','عمر بن الخطاب','قباء','هشام بركات','النزهة','نادي الشمس','ألف مسكن','هليوبوليس','هارون','الأهرام','كلية البنات','الاستاد','أرض المعارض','العباسية','عبده باشا','الجيش','باب الشعرية','العتبة','ناصر','ماسبيرو','صفاء حجازي','الكيت كات','السودان','إمبابة','البوهي','القومية','الطريق الدائري','محور روض الفرج'] },
+  { name: 'الخط الثالث — فرع جامعة القاهرة', stations: ['الكيت كات','التوفيقية','وادي النيل','جامعة الدول','بولاق الدكرور','جامعة القاهرة'] }
+];
+const METRO_DIST = (() => {
+  const adj = new Map();
+  const link = (a, b) => { if (!adj.has(a)) adj.set(a, []); adj.get(a).push(b); };
+  METRO_LINES.forEach(line => line.stations.forEach((st, i) => {
+    if (!adj.has(st)) adj.set(st, []);
+    if (i > 0) { link(st, line.stations[i - 1]); link(line.stations[i - 1], st); }
+  }));
+  const dist = new Map([['شبرا الخيمة', 0]]);
+  const queue = ['شبرا الخيمة'];
+  while (queue.length) {
+    const cur = queue.shift();
+    (adj.get(cur) || []).forEach(n => {
+      if (!dist.has(n)) { dist.set(n, dist.get(cur) + 1); queue.push(n); }
+    });
+  }
+  return dist;
+})();
+function shippingFee(station) {
+  const d = METRO_DIST.get(station);
+  if (d === undefined) return null;
+  if (d <= 9) return 45;
+  if (d <= 16) return 50;
+  if (d <= 23) return 55;
+  return 65;
+}
+function buildStations() {
+  const seen = new Set();
+  el('#ordStation').innerHTML = '<option value="">اختار المحطة</option>' + METRO_LINES.map(line => {
+    const opts = line.stations.filter(st => !seen.has(st) && seen.add(st))
+      .map(st => `<option value="${st}">${st} — شحن ${fmt(shippingFee(st))} ج.م</option>`).join('');
+    return opts ? `<optgroup label="${line.name}">${opts}</optgroup>` : '';
+  }).join('');
 }
 
 function priceHTML(p, cur) {
@@ -153,10 +201,13 @@ function orderText(p, o) {
     o.size ? `المقاس: ${o.size}` : '',
     `الكمية: ${o.quantity}`,
     `سعر المنتج: ${plainPrice(p)}`,
-    o.total === null ? 'الإجمالي: هيتأكد على واتساب (من غير التوصيل)' : `إجمالي المنتجات: ${money(o.total, state.data.brand.currency)} (من غير التوصيل)`,
+    o.total === null ? 'إجمالي المنتجات: هيتأكد على واتساب' : `إجمالي المنتجات: ${money(o.total, state.data.brand.currency)}`,
+    `محطة التسليم: ${o.station}`,
+    `الشحن: ${money(o.shipping, state.data.brand.currency)}`,
+    o.grand_total === null ? 'الإجمالي النهائي: هيتأكد على واتساب' : `الإجمالي النهائي: ${money(o.grand_total, state.data.brand.currency)}`,
     `الاسم: ${o.customer_name}`,
     `الرقم: ${o.phone}`,
-    `العنوان: ${o.address}`,
+    o.address ? `تفاصيل إضافية: ${o.address}` : '',
     o.note ? `ملاحظات: ${o.note}` : ''
   ].filter(Boolean);
   return lines.join('\n');
@@ -222,22 +273,28 @@ async function submitOrder(e) {
   el('#ordErr').hidden = true;
   if (name.length < 2) return err('اكتب اسمك الأول');
   if (!/^(\+?20)?0?1[0125]\d{8}$/.test(phone)) return err('رقم الواتساب مش مظبوط — اكتبه زي 01xxxxxxxxx');
-  if (address.length < 6) return err('اكتب العنوان بالتفصيل (المحافظة، المدينة، الشارع)');
+  const station = el('#ordStation').value;
+  if (!station) return err('اختار أقرب محطة مترو للتسليم');
   const color = el('#ordColorWrap').hidden ? null : el('#ordColor').value;
   const size = selectedSize();
   const total = orderTotal(p, state.qty, size);
-  const orderNote = [`الكمية: ${state.qty}`, total === null ? 'الإجمالي: هيتأكد على واتساب' : `إجمالي المنتجات: ${total} ${state.data.brand.currency} من غير التوصيل`, note].filter(Boolean).join(' | ');
+  const shipping = shippingFee(station);
+  const grand_total = total === null ? null : total + shipping;
+  const orderNote = [`الكمية: ${state.qty}`, `محطة التسليم: ${station}`, `الشحن: ${shipping} ${state.data.brand.currency}`, grand_total === null ? 'الإجمالي النهائي: هيتأكد على واتساب' : `الإجمالي النهائي: ${grand_total} ${state.data.brand.currency}`, note].filter(Boolean).join(' | ');
   const o = {
     product_id: p.id,
     product_name: p.name,
-    price: total,
+    price: grand_total,
     price_label: plainPrice(p),
     color, size,
     customer_name: name,
     phone,
-    address,
+    address: address || station,
+    station,
+    shipping,
     quantity: state.qty,
     total,
+    grand_total,
     note: orderNote
   };
   el('#ordSend').disabled = true;
@@ -251,7 +308,7 @@ async function submitOrder(e) {
         'Content-Type': 'application/json',
         'Prefer': 'return=minimal'
       },
-      body: JSON.stringify((({ quantity, total, ...dbOrder }) => dbOrder)(o))
+      body: JSON.stringify((({ quantity, total, station, shipping, grand_total, ...dbOrder }) => dbOrder)(o))
     });
     if (!r.ok) throw new Error('http ' + r.status);
     orderDone(p, o, false);
@@ -273,6 +330,7 @@ function wire() {
   el('#ordQtyMinus').addEventListener('click', () => { state.qty = Math.max(1, state.qty - 1); paintOrderTotal(); });
   el('#ordQtyPlus').addEventListener('click', () => { state.qty = Math.min(20, state.qty + 1); paintOrderTotal(); });
   el('#ordSize').addEventListener('change', paintOrderTotal);
+  el('#ordStation').addEventListener('change', paintOrderTotal);
   document.addEventListener('keydown', e => {
     if (!el('#ord').hidden && e.key === 'Escape') closeOrder();
     if (el('#lb').hidden) return;
@@ -350,7 +408,7 @@ fetch('products.json')
     state.data = ovApply(d, ov);
     const wa = d.brand.whatsapp;
     ['#waTop', '#waFoot'].forEach(s => el(s).href = wa);
-    buildChips(); render(); wire();
+    buildChips(); buildStations(); render(); wire();
   })
   .catch(err => {
     el('#grid').innerHTML = '<p class="empty">مش قادرين نحمّل الكتالوج. جرّب تحديث الصفحة.</p>';
