@@ -582,7 +582,7 @@
    "id": "bag-gucci-beads",
    "name": "شنطة توتة منسوجة بمقبض خرز",
    "section": "bags",
-   "price": null,
+   "price": 280,
    "colors": [
     "بيج",
     "توبي",
@@ -603,8 +603,7 @@
     "bg41.webp",
     "bg42.webp",
     "bg43.webp"
-   ],
-   "priceNote": "عند الطلب"
+   ]
   },
   {
    "id": "bag-snake-chain",
