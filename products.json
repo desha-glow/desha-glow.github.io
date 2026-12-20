@@ -687,6 +687,162 @@
     "bg72.webp",
     "bg73.webp"
    ]
+  },
+  {
+   "id": "bag-nylon-tote-nojdara",
+   "name": "شنطة توت نايلون بيج",
+   "section": "bags",
+   "price": 185,
+   "oldPrice": 225,
+   "colors": [
+    "بيج"
+   ],
+   "desc": "شنطة توت نايلون بيج بباتش «NOJDARA Story» — خفيفة وواسعة، بمقاس مريح لليوم كله.",
+   "images": [
+    "b7p1-05.webp",
+    "b7p1-01.webp",
+    "b7p1-02.webp",
+    "b7p1-03.webp",
+    "b7p1-04.webp"
+   ]
+  },
+  {
+   "id": "bag-quilt-g-studs",
+   "name": "شنطة كتف كويلت بفصوص G",
+   "section": "bags",
+   "price": 240,
+   "oldPrice": 280,
+   "colors": [
+    "بني",
+    "كاميل",
+    "بيج",
+    "نبيتي",
+    "رمادي",
+    "أبيض",
+    "أسود"
+   ],
+   "desc": "شنطة كتف مبطنة بكويلت وفصوص G — ٧ ألوان.",
+   "images": [
+    "b7p2-09.webp",
+    "b7p2-01.webp",
+    "b7p2-02.webp",
+    "b7p2-03.webp",
+    "b7p2-04.webp",
+    "b7p2-05.webp",
+    "b7p2-06.webp",
+    "b7p2-07.webp",
+    "b7p2-08.webp"
+   ]
+  },
+  {
+   "id": "bag-rope-basket",
+   "name": "شنطة باسكت مضفّرة بحبل",
+   "section": "bags",
+   "price": 250,
+   "oldPrice": 320,
+   "colors": [
+    "أحمر",
+    "نبيتي",
+    "بني",
+    "أزرق",
+    "أبيض",
+    "بيج",
+    "أسود"
+   ],
+   "desc": "شنطة باسكت مضفّرة بحبل بتقفيلة شارم — ٧ ألوان.",
+   "images": [
+    "b7p3-10.webp",
+    "b7p3-01.webp",
+    "b7p3-02.webp",
+    "b7p3-03.webp",
+    "b7p3-04.webp",
+    "b7p3-05.webp",
+    "b7p3-06.webp",
+    "b7p3-07.webp",
+    "b7p3-08.webp",
+    "b7p3-09.webp"
+   ]
+  },
+  {
+   "id": "bag-mini-cherry",
+   "name": "شنطة ميني كريمي بتشان كرز",
+   "section": "bags",
+   "price": 250,
+   "oldPrice": 320,
+   "colors": [
+    "كريمي"
+   ],
+   "desc": "شنطة ميني مضفّرة بتشان كرز دهبي — لمسة كيوت لأي لوك.",
+   "images": [
+    "b7p4-01.webp",
+    "b7p4-02.webp",
+    "b7p4-03.webp",
+    "b7p4-04.webp",
+    "b7p4-05.webp",
+    "b7p4-06.webp",
+    "b7p4-07.webp",
+    "b7p4-08.webp",
+    "b7p4-09.webp",
+    "b7p4-10.webp",
+    "b7p4-11.webp",
+    "b7p4-12.webp"
+   ]
+  },
+  {
+   "id": "bag-coach-straw-boston",
+   "name": "شنطة Coach سترو بوسطن",
+   "section": "bags",
+   "price": 250,
+   "oldPrice": 320,
+   "colors": [
+    "بيج بحواف أسود",
+    "أبيض",
+    "أزرق",
+    "بني مضفّر"
+   ],
+   "desc": "شنطة Coach سترو موديل بوسطن — بيج بحواف جلد أسود، وأبيض وأزرق ونسخة بني مضفّرة.",
+   "images": [
+    "b7p5-04.webp",
+    "b7p5-01.webp",
+    "b7p5-02.webp",
+    "b7p5-03.webp",
+    "b7p5-05.webp",
+    "b7p5-06.webp",
+    "b7p5-07.webp",
+    "b7p5-08.webp",
+    "b7p5-09.webp"
+   ]
+  },
+  {
+   "id": "bag-tweed-houndstooth",
+   "name": "شنطة تويد هيرينج بون",
+   "section": "bags",
+   "price": 250,
+   "colors": [],
+   "desc": "شنطة تويد هيرينج بون بحزام GG دهبي وإيشارب مربوطة.",
+   "images": [
+    "b7p6-01.webp",
+    "b7p6-02.webp",
+    "b7p6-03.webp"
+   ]
+  },
+  {
+   "id": "bag-trend-tote",
+   "name": "الشنطة التريند",
+   "section": "bags",
+   "price": 235,
+   "oldPrice": 280,
+   "colors": [
+    "بني"
+   ],
+   "desc": "الشنطة التريند — توت جلد مضفّر بحزام كتف، مقاس كبير وعملي.",
+   "images": [
+    "b7p7-01.webp",
+    "b7p7-02.webp",
+    "b7p7-03.webp",
+    "b7p7-04.webp",
+    "b7p7-05.webp"
+   ]
   }
  ]
 }
