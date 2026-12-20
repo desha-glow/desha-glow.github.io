@@ -1,4 +1,4 @@
-const state = { section: 'all', q: '', data: null, pending: null, qty: 1 };
+const state = { section: 'all', q: '', data: null, pending: null, qty: 1, pendingImage: null };
 
 /* ---- order store (Supabase, public read blocked; insert-only for visitors) ---- */
 const SB_URL = 'https://zxqhpwutinfineuldsuf.supabase.co';
@@ -105,7 +105,7 @@ function cardHTML(p, secName, cur) {
     <div class="card-img" data-act="pics" data-id="${p.id}" role="button" tabindex="0" aria-label="صور ${p.name}">
       <img src="${p.images[0]}" alt="${p.name}" loading="lazy" decoding="async">
       <span class="badge-sec">${secName}</span>
-      <span class="badge-pics">${fmt(p.images.length)} صور</span>
+      <span class="badge-pics">${p.images.length === 1 ? 'صورة واحدة' : fmt(p.images.length) + ' صور'}</span>${p.oldPrice && p.price ? `<span class="badge-off">خصم ${fmt(Math.round((1 - p.price / p.oldPrice) * 100))}٪</span>` : ''}
     </div>
     <div class="card-body" data-act="pics" data-id="${p.id}" role="button" tabindex="0" aria-label="شوف ${p.name}">
       <h3 class="card-name">${p.name}</h3>
@@ -144,6 +144,7 @@ function buildChips() {
     `<button class="chip${state.section === s.id ? ' on' : ''}" data-sec="${s.id}">${s.name}</button>`).join('');
   document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
     state.section = c.dataset.sec;
+    el('main').dataset.view = 'products';
     buildChips(); buildCats(); render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }));
@@ -160,7 +161,8 @@ function buildCats() {
     card.onclick = () => {
       state.section = card.dataset.cat;
       buildChips(); buildCats(); render();
-      el('#grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el('main').dataset.view = 'products';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     };
   });
 }
@@ -224,21 +226,24 @@ function orderText(p, o) {
     `الاسم: ${o.customer_name}`,
     `الرقم: ${o.phone}`,
     o.address ? `تفاصيل إضافية: ${o.address}` : '',
+    `صورة المنتج: https://desha-glow.github.io/${o.image}`,
     o.note ? `ملاحظات: ${o.note}` : ''
   ].filter(Boolean);
   return lines.join('\n');
 }
 
-function openOrder(id) {
+function openOrder(id, image) {
   const p = state.data.products.find(x => x.id === id);
   if (!p) return;
   state.pending = p;
   state.qty = 1;
-  el('#ordImg').src = p.images[0];
+  state.pendingImage = image || p.images[0];
+  el('#ordImg').src = state.pendingImage;
   el('#ordImg').alt = p.name;
   el('#ordTitle').textContent = p.name;
   el('#ordPrice').textContent = plainPrice(p);
   const cw = el('#ordColorWrap'), sw = el('#ordSizeWrap');
+  el('#ordColorLabel').textContent = p.section === 'skincare' ? 'النوع' : 'اللون';
   if (p.colors && p.colors.length) {
     el('#ordColor').innerHTML = p.colors.map(c => `<option>${c}</option>`).join('');
     cw.hidden = false;
@@ -296,7 +301,7 @@ async function submitOrder(e) {
   const total = orderTotal(p, state.qty, size);
   const shipping = shippingFee(station);
   const grand_total = total === null ? null : total + shipping;
-  const orderNote = [`الكمية: ${state.qty}`, `محطة التسليم: ${station}`, `الشحن: ${shipping} ${state.data.brand.currency}`, grand_total === null ? 'الإجمالي النهائي: هيتأكد على واتساب' : `الإجمالي النهائي: ${grand_total} ${state.data.brand.currency}`, note].filter(Boolean).join(' | ');
+  const orderNote = [`صورة المنتج: https://desha-glow.github.io/${state.pendingImage}`, `الكمية: ${state.qty}`, `محطة التسليم: ${station}`, `الشحن: ${shipping} ${state.data.brand.currency}`, grand_total === null ? 'الإجمالي النهائي: هيتأكد على واتساب' : `الإجمالي النهائي: ${grand_total} ${state.data.brand.currency}`, note].filter(Boolean).join(' | ');
   const o = {
     product_id: p.id,
     product_name: p.name,
@@ -308,6 +313,7 @@ async function submitOrder(e) {
     address: address || station,
     station,
     shipping,
+    image: state.pendingImage,
     quantity: state.qty,
     total,
     grand_total,
@@ -324,7 +330,7 @@ async function submitOrder(e) {
         'Content-Type': 'application/json',
         'Prefer': 'return=minimal'
       },
-      body: JSON.stringify((({ quantity, total, station, shipping, grand_total, ...dbOrder }) => dbOrder)(o))
+      body: JSON.stringify((({ quantity, total, station, shipping, grand_total, image, ...dbOrder }) => dbOrder)(o))
     });
     if (!r.ok) throw new Error('http ' + r.status);
     orderDone(p, o, false);
@@ -334,11 +340,12 @@ async function submitOrder(e) {
 }
 
 function wire() {
+  el('#backCats').addEventListener('click', () => { el('main').dataset.view = 'cats'; window.scrollTo({ top: 0, behavior: 'smooth' }); });
   el('#lbClose').addEventListener('click', closeLB);
   el('#lbPrev').addEventListener('click', () => step(-1));
   el('#lbNext').addEventListener('click', () => step(1));
   el('#lb').addEventListener('click', e => { if (e.target.id === 'lb') closeLB(); });
-  el('#lbOrder').addEventListener('click', () => { const id = lb.p && lb.p.id; closeLB(); if (id) openOrder(id); });
+  el('#lbOrder').addEventListener('click', () => { const id = lb.p && lb.p.id; const img = lb.p && lb.p.images[lb.i]; closeLB(); if (id) openOrder(id, img); });
   el('#ordX').addEventListener('click', closeOrder);
   el('#ordClose2').addEventListener('click', closeOrder);
   el('#ord').addEventListener('click', e => { if (e.target.id === 'ord') closeOrder(); });
@@ -380,7 +387,7 @@ function wire() {
   let t;
   el('#q').addEventListener('input', e => {
     clearTimeout(t);
-    t = setTimeout(() => { state.q = e.target.value; render(); }, 120);
+    t = setTimeout(() => { state.q = e.target.value; if (state.q.trim()) el('main').dataset.view = 'products'; render(); }, 120);
   });
 }
 

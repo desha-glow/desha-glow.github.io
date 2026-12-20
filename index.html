@@ -72,7 +72,7 @@
   </div>
 </header>
 
-<main id="top">
+<main id="top" data-view="cats">
   <section class="hero-banner"><img src="poster-hero.webp" alt="DESHA GLOW - Shop More Glow More" width="900" height="900" loading="eager" decoding="async"></section>
   <section class="hero">
     <p class="hero-kicker">كتالوج</p>
@@ -99,6 +99,7 @@
       </button>
     </div>
   </section>
+  <button id="backCats" class="back-cats" type="button">‹ رجوع للأقسام</button>
   <div class="result-line"><span id="count"></span></div>
   <section id="grid" class="grid" aria-live="polite"></section>
   <p id="empty" class="empty" hidden>مفيش منتج بالاسم ده. جرّب كلمة تانية أو اختار قسم تاني.</p>
@@ -106,14 +107,14 @@
   <section class="info" aria-label="معلومات الطلب">
     <div class="info-grid">
       <article class="info-card"><h2>إزاي تطلب؟</h2><p>اختار المنتج واللون أو المقاس والكمية، وابعتلنا بياناتك. هنكلمك على واتساب لتأكيد الطلب قبل الشحن.</p></article>
-      <article class="info-card"><h2>التوصيل والدفع</h2><p>التسليم عند أقرب محطة مترو ليك، والشحن من شبرا الخيمة حسب عدد المحطات: لحد ٩ محطات ٤٥ ج.م، من ١٠ لـ١٦ محطة ٥٠ ج.م، من ١٧ لـ٢٣ محطة ٥٥ ج.م، وأكتر من ٢٣ محطة ٦٥ ج.م. موعد التسليم وطريقة الدفع بيتأكدوا على واتساب قبل تأكيد الطلب.</p></article>
-      <article class="info-card"><h2>الاستبدال والاسترجاع</h2><p>لو وصلك منتج فيه مشكلة أو مختلف عن طلبك، كلمنا على واتساب بصورة المنتج وهنراجع معاك الحل المناسب.</p></article>
+      <article class="info-card"><h2>التوصيل والدفع</h2><p>التسليم عند أقرب محطة مترو ليك، والشحن من شبرا الخيمة حسب عدد المحطات: لحد ٩ محطات ٤٥ ج.م، من ١٠ لـ١٦ محطة ٥٠ ج.م، من ١٧ لـ٢٣ محطة ٥٥ ج.م، وأكتر من ٢٣ محطة ٦٥ ج.م. الدفع مقدمًا بالكامل عن طريق InstaPay أو Vodafone Cash، ورقم التحويل بيتبعت على واتساب عند تأكيد الطلب. الاستلام عند المحطة خلال ٣ لـ٧ أيام من تأكيد الطلب والدفع.</p></article>
+      <article class="info-card"><h2>الإلغاء والاسترجاع</h2><p>بعد تأكيد الطلب والدفع لا يمكن إلغاء الطلب أو استرداد المبلغ، ولا يوجد استرجاع بعد الاستلام. راجع المنتج واللون والمقاس كويس قبل تأكيد الطلب.</p></article>
     </div>
     <div class="faq">
       <h2>أسئلة سريعة</h2>
       <details><summary>الشحن بيتحسب إزاي؟</summary><p>اختار أقرب محطة مترو ليك في نموذج الطلب، والموقع هيحسب الشحن تلقائيًا حسب عدد المحطات من شبرا الخيمة: ٤٥ أو ٥٠ أو ٥٥ أو ٦٥ ج.م، ويضيفه لإجمالي الطلب.</p></details>
       <details><summary>أقدر أطلب أكتر من قطعة؟</summary><p>أيوه، اختار الكمية من نموذج الطلب. لو المنتج عليه عرض للقطعتين، الإجمالي هيتحسب بالعرض تلقائيًا.</p></details>
-      <details><summary>أعرف منين إن طلبي اتأكد؟</summary><p>بعد إرسال الطلب هنكلمك على واتساب لتأكيد المنتج والعنوان والإجمالي وموعد التوصيل.</p></details>
+      <details><summary>أعرف منين إن طلبي اتأكد؟</summary><p>بعد إرسال الطلب هنكلمك على واتساب لتأكيد المنتج والمحطة والإجمالي، ونبعتلك رقم الدفع InstaPay أو Vodafone Cash. الاستلام خلال ٣ لـ٧ أيام من تأكيد الطلب والدفع.</p></details>
     </div>
   </section>
 </main>
@@ -167,7 +168,7 @@
       <label class="ord-f"><span>رقم واتساب</span><input id="ordPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr"></label>
       <label class="ord-f"><span>أقرب محطة مترو للتسليم</span><select id="ordStation"><option value="">اختار المحطة</option></select></label>
       <label class="ord-f"><span>تفاصيل إضافية (اختياري)</span><textarea id="ordAddr" rows="2" placeholder="المنطقة أو أي علامة قريبة من المحطة"></textarea></label>
-      <div id="ordColorWrap" hidden><label class="ord-f"><span>اللون</span><select id="ordColor"></select></label></div>
+      <div id="ordColorWrap" hidden><label class="ord-f"><span id="ordColorLabel">اللون</span><select id="ordColor"></select></label></div>
       <div id="ordSizeWrap" hidden><label class="ord-f"><span>المقاس</span><select id="ordSize"></select></label></div>
       <div class="ord-qty-row">
         <span>الكمية</span>
