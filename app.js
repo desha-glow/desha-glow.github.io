@@ -144,9 +144,25 @@ function buildChips() {
     `<button class="chip${state.section === s.id ? ' on' : ''}" data-sec="${s.id}">${s.name}</button>`).join('');
   document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
     state.section = c.dataset.sec;
-    buildChips(); render();
+    buildChips(); buildCats(); render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }));
+}
+
+function buildCats() {
+  const { products } = state.data;
+  document.querySelectorAll('[data-count]').forEach(elx => {
+    const n = products.filter(p => p.section === elx.dataset.count).length;
+    elx.textContent = `${fmt(n)} منتج`;
+  });
+  document.querySelectorAll('.cat-card').forEach(card => {
+    card.classList.toggle('on', state.section === card.dataset.cat);
+    card.onclick = () => {
+      state.section = card.dataset.cat;
+      buildChips(); buildCats(); render();
+      el('#grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+  });
 }
 
 /* lightbox */
@@ -408,7 +424,7 @@ fetch('products.json')
     state.data = ovApply(d, ov);
     const wa = d.brand.whatsapp;
     ['#waTop', '#waFoot'].forEach(s => el(s).href = wa);
-    buildChips(); buildStations(); render(); wire();
+    buildChips(); buildCats(); buildStations(); render(); wire();
   })
   .catch(err => {
     el('#grid').innerHTML = '<p class="empty">مش قادرين نحمّل الكتالوج. جرّب تحديث الصفحة.</p>';
