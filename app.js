@@ -248,6 +248,15 @@ function openOrder(id, image) {
     el('#ordColor').innerHTML = p.colors.map(c => `<option>${c}</option>`).join('');
     cw.hidden = false;
   } else { cw.hidden = true; }
+  const ci = p.colorImages || null;
+  if (ci) {
+    const first = (p.colors || []).find(c => ci[c]);
+    if (first && !image) { state.pendingImage = ci[first]; el('#ordImg').src = ci[first]; }
+    el('#ordColor').onchange = () => {
+      const f = ci[el('#ordColor').value];
+      if (f) { state.pendingImage = f; el('#ordImg').src = f; }
+    };
+  }
   if (p.sizes && p.sizes.length) {
     el('#ordSize').innerHTML = p.sizes.map(s => `<option>${s}</option>`).join('');
     sw.hidden = false;
