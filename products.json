@@ -534,12 +534,40 @@
    "section": "bags",
    "price": 250,
    "colors": [
-    "بيج"
+    "بيج بمقبض توبي",
+    "بيج بمقبض بيج",
+    "بيج بمقبض وردي",
+    "بيج بمقبض بني غامق",
+    "كراميل",
+    "بيج بمقبض كحلي",
+    "بيج بمقبض أسود",
+    "أخضر",
+    "بيج بمقبض برجندي"
    ],
-   "desc": "توتة منسوجة بإيشارب حرير، مكتوب عليها FENDI ROMA.",
+   "desc": "توتة منسوجة بإيشارب حرير، مكتوب عليها FENDI ROMA — ٩ ألوان.",
    "images": [
-    "bg01.webp"
-   ]
+    "bg01.webp",
+    "fendi-01.webp",
+    "fendi-02.webp",
+    "fendi-03.webp",
+    "fendi-04.webp",
+    "fendi-05.webp",
+    "fendi-06.webp",
+    "fendi-07.webp",
+    "fendi-08.webp",
+    "fendi-09.webp"
+   ],
+   "colorImages": {
+    "بيج بمقبض توبي": "bg01.webp",
+    "بيج بمقبض بيج": "fendi-01.webp",
+    "بيج بمقبض وردي": "fendi-02.webp",
+    "بيج بمقبض بني غامق": "fendi-04.webp",
+    "كراميل": "fendi-05.webp",
+    "بيج بمقبض كحلي": "fendi-06.webp",
+    "بيج بمقبض أسود": "fendi-07.webp",
+    "أخضر": "fendi-08.webp",
+    "بيج بمقبض برجندي": "fendi-09.webp"
+   }
   },
   {
    "id": "bag-miu-studded",
