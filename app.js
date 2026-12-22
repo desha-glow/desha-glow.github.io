@@ -1,4 +1,4 @@
-const state = { section: 'all', q: '', data: null, pending: null, qty: 1, pendingImage: null };
+const state = { section: 'all', q: '', data: null, pending: null, qty: 1, pendingImage: null, feedback: [], feedbackProduct: null, feedbackImage: null };
 
 /* ---- order store (Supabase, public read blocked; insert-only for visitors) ---- */
 const SB_URL = 'https://zxqhpwutinfineuldsuf.supabase.co';
@@ -113,6 +113,7 @@ function cardHTML(p, secName, cur) {
       ${p.desc ? `<p class="card-desc">${p.desc}</p>` : ''}
       ${opts ? `<div class="card-opts">${opts}</div>` : ''}
       <button class="btn-order" type="button" data-act="order" data-id="${p.id}">اطلب</button>
+      <button class="btn-feedback" type="button" data-act="feedback" data-id="${p.id}">⭐ آراء العملاء</button>
     </div>
   </article>`;
 }
@@ -196,6 +197,7 @@ function paintLB() {
   el('#lbOpts').hidden = !lbOpts.length;
   el('#lbDots').innerHTML = p.images.map((_, k) => `<button class="dot${k === i ? ' on' : ''}" data-k="${k}" aria-label="صورة ${k + 1}"></button>`).join('');
   document.querySelectorAll('.dot').forEach(d => d.addEventListener('click', () => { lb.i = +d.dataset.k; paintLB(); }));
+  paintLbReviews(p);
   const single = p.images.length < 2;
   el('#lbPrev').style.display = single ? 'none' : '';
   el('#lbNext').style.display = single ? 'none' : '';
@@ -355,6 +357,9 @@ function wire() {
   el('#lbNext').addEventListener('click', () => step(1));
   el('#lb').addEventListener('click', e => { if (e.target.id === 'lb') closeLB(); });
   el('#lbOrder').addEventListener('click', () => { const id = lb.p && lb.p.id; const img = lb.p && lb.p.images[lb.i]; closeLB(); if (id) openOrder(id, img); });
+  el('#lbFeedback').addEventListener('click', () => { const id = lb.p && lb.p.id; const img = lb.p && lb.p.images[lb.i]; closeLB(); if (id) openFeedback(id, img); });
+  el('#fbX').addEventListener('click', closeFeedback);
+  el('#fbModal').addEventListener('click', e => { if (e.target.id === 'fbModal') closeFeedback(); });
   el('#ordX').addEventListener('click', closeOrder);
   el('#ordClose2').addEventListener('click', closeOrder);
   el('#ord').addEventListener('click', e => { if (e.target.id === 'ord') closeOrder(); });
@@ -375,6 +380,7 @@ function wire() {
     if (!t) return;
     e.preventDefault();
     if (t.dataset.act === 'order') openOrder(t.dataset.id);
+    else if (t.dataset.act === 'feedback') openFeedback(t.dataset.id);
     else if (t.dataset.act === 'pics') openLB(t.dataset.id);
   });
   el('#grid').addEventListener('keydown', e => {
@@ -383,6 +389,7 @@ function wire() {
     if (!t || t.tagName === 'BUTTON' && t.dataset.act === 'order') return;
     e.preventDefault();
     if (t.dataset.act === 'order') openOrder(t.dataset.id);
+    else if (t.dataset.act === 'feedback') openFeedback(t.dataset.id);
     else openLB(t.dataset.id);
   });
   let x0 = null;
@@ -469,41 +476,68 @@ document.addEventListener('dg:entered', countEntry, { once: true });
 function escHtml(s) {
   return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 }
+function feedbackFor(p) {
+  return (state.feedback || []).filter(x => x.productId === p.id || x.product === p.name);
+}
+function starsHTML(rating) {
+  const r = Math.max(1, Math.min(5, Number(rating) || 5));
+  return `<div class="feedback-stars" aria-label="${r} من 5">${'★'.repeat(r)}${'☆'.repeat(5-r)}</div>`;
+}
+function paintLbReviews(p) {
+  const rows = feedbackFor(p);
+  el('#lbReviews').innerHTML = rows.slice(0, 3).map(x =>
+    `<div class="lb-review"><strong>${escHtml(x.name)}</strong>${starsHTML(x.rating)}<p>${escHtml(x.comment)}</p></div>`).join('');
+}
+function openFeedback(id, image) {
+  const p = state.data.products.find(x => x.id === id);
+  if (!p) return;
+  state.feedbackProduct = p;
+  state.feedbackImage = image || p.images[0];
+  el('#fbImg').src = state.feedbackImage;
+  el('#fbImg').alt = p.name;
+  el('#fbTitle').textContent = p.name;
+  const rows = feedbackFor(p);
+  el('#fbReviews').innerHTML = rows.length ? rows.map(x =>
+    `<article class="fb-review"><strong>${escHtml(x.name)}</strong>${starsHTML(x.rating)}<p>${escHtml(x.comment)}</p>${x.verified ? '<span class="feedback-verified">عملية شراء مؤكدة</span>' : ''}</article>`).join('')
+    : '<p class="fb-empty">لسه مفيش آراء منشورة عن المنتج ده. كن أول واحد يكتب رأيه.</p>';
+  el('#fbModal').hidden = false;
+  document.body.classList.add('ord-open');
+}
+function closeFeedback() {
+  el('#fbModal').hidden = true;
+  document.body.classList.remove('ord-open');
+}
 async function buildFeedback() {
-  const select = el('#fbProduct');
-  if (select && state.data) {
-    state.data.products.forEach(p => {
-      const o = document.createElement('option');
-      o.value = p.name; o.textContent = p.name;
-      select.appendChild(o);
-    });
-  }
   try {
     const r = await fetch('feedback.json', { cache: 'no-store' });
-    if (!r.ok) return;
-    const rows = await r.json();
-    if (!Array.isArray(rows) || !rows.length) return;
-    el('#feedbackList').innerHTML = rows.slice(0, 12).map(x => {
-      const rating = Math.max(1, Math.min(5, Number(x.rating) || 5));
-      return `<article class="feedback-card"><h3>${escHtml(x.name)}</h3><div class="feedback-stars" aria-label="${rating} من 5">${'★'.repeat(rating)}${'☆'.repeat(5-rating)}</div><div class="feedback-product">${escHtml(x.product)}</div><p>${escHtml(x.comment)}</p>${x.verified ? '<span class="feedback-verified">عملية شراء مؤكدة</span>' : ''}</article>`;
+    const rows = r.ok ? await r.json() : [];
+    state.feedback = Array.isArray(rows) ? rows : [];
+  } catch (e) { state.feedback = []; }
+  if (state.feedback.length) {
+    el('#feedbackList').innerHTML = state.feedback.slice(0, 12).map(x => {
+      const p = state.data.products.find(y => y.id === x.productId || y.name === x.product);
+      const img = x.image || (p && p.images[0]);
+      return `<article class="feedback-card">${img ? `<img src="${escHtml(img)}" alt="${escHtml(x.product)}" loading="lazy">` : ''}<h3>${escHtml(x.name)}</h3>${starsHTML(x.rating)}<div class="feedback-product">${escHtml(x.product)}</div><p>${escHtml(x.comment)}</p>${x.verified ? '<span class="feedback-verified">عملية شراء مؤكدة</span>' : ''}</article>`;
     }).join('');
-  } catch (e) {}
+  }
   const form = el('#feedbackForm');
   if (!form || form.dataset.wired) return;
   form.dataset.wired = '1';
   form.addEventListener('submit', ev => {
     ev.preventDefault();
+    const p = state.feedbackProduct;
+    if (!p) return;
     const name = el('#fbName').value.trim();
-    const product = el('#fbProduct').value;
+    const phone = el('#fbPhone').value.replace(/[^\d+]/g, '');
     const rating = (form.querySelector('input[name="fbRating"]:checked') || {}).value;
     const comment = el('#fbComment').value.trim();
     const err = m => { const x = el('#fbErr'); x.textContent = m; x.hidden = false; };
     el('#fbErr').hidden = true;
     if (name.length < 2) return err('اكتب اسمك الأول');
-    if (!product) return err('اختار المنتج');
+    if (!/^(\+?20)?0?1[0125]\d{8}$/.test(phone)) return err('اكتب رقم الواتساب اللي طلبت بيه عشان نتأكد من الطلب');
     if (!rating) return err('اختار تقييمك بالنجوم');
     if (comment.length < 3) return err('اكتب تعليقك');
-    const text = `فيدباك جديد من موقع Désha Glow\nالاسم: ${name}\nالمنتج: ${product}\nالتقييم: ${rating} من 5\nالتعليق: ${comment}\n\nأوافق على نشر رأيي على الموقع بعد مراجعته.`;
+    const text = `فيدباك جديد من موقع Désha Glow\nالاسم: ${name}\nرقم الطلب للتحقق (لا يُنشر): ${phone}\nالمنتج: ${p.name}\nصورة المنتج: https://desha-glow.github.io/${state.feedbackImage}\nالتقييم: ${rating} من 5\nالتعليق: ${comment}\n\nأوافق على نشر رأيي تحت المنتج على الموقع بعد مراجعته.`;
     const wa = (state.data && state.data.brand.whatsapp) || 'https://wa.me/201062173741';
     window.open(wa + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
   });

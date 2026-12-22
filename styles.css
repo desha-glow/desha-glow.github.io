@@ -251,3 +251,17 @@ main[data-view="products"] .cats,main[data-view="products"] .hero-banner,main[da
 .fb-stars span{display:block;border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:#D99A2B;background:#FFFDFC;font-size:14px;letter-spacing:1px}
 .fb-stars input:checked+span{border-color:var(--pink);background:var(--pink-soft);box-shadow:0 0 0 3px rgba(159,81,93,.13)}
 @media(min-width:760px){.feedback{padding-inline:18px}.feedback-list{grid-template-columns:repeat(3,1fr)}}
+
+/* ===== per-product feedback ===== */
+.feedback-note{text-align:center;color:var(--muted);font-size:13px;margin:0}
+.feedback-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:13px;margin-bottom:12px;background:#F7EBE6}
+.btn-feedback{display:block;width:100%;margin-top:8px;border:1px solid var(--line);background:#FFF7EF;color:var(--plum);border-radius:12px;padding:10px;font-family:inherit;font-weight:800;font-size:13px}
+.lb-feedback{display:block;width:min(420px,100%);margin:10px auto 0;border:1px solid rgba(244,220,180,.65);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:11px 18px;font-family:inherit;font-weight:800}
+.lb-reviews{max-width:620px;margin:12px auto 0;display:grid;gap:8px}
+.lb-review{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:11px 13px;color:#fff;text-align:right}
+.lb-review strong{font-size:13px}.lb-review .feedback-stars{margin:2px 0}.lb-review p{margin:4px 0 0;font-size:13px;line-height:1.65;color:rgba(255,255,255,.88)}
+.fb-reviews{display:grid;gap:10px;margin-bottom:16px}
+.fb-review{background:#FFF7EF;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.fb-review strong{color:var(--plum);font-size:14px}.fb-review p{margin:5px 0 0;color:var(--ink);font-size:13.5px;line-height:1.7}
+.fb-empty{margin:0;background:#FFF7EF;border:1px dashed var(--line);border-radius:14px;padding:14px;text-align:center;color:var(--muted);font-size:13px}
+.fb-form-title{margin:0 0 13px;color:var(--plum);font-size:16px;text-align:center}

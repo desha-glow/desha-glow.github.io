@@ -107,28 +107,12 @@
   <section class="feedback" id="feedback" aria-label="آراء عملائنا">
     <div class="feedback-head">
       <h2>آراء عملائنا</h2>
-      <p>رأيك يهمنا وبيطمن عملاء جداد. اكتب تجربتك، وهنراجعها وننشرها بعد التأكد منها.</p>
+      <p>آراء حقيقية من عملائنا عن منتجاتنا، وكل رأي بيظهر تحت المنتج نفسه.</p>
     </div>
     <div id="feedbackList" class="feedback-list" aria-live="polite">
       <p class="feedback-empty">آراء عملائنا الحقيقية هتظهر هنا قريبًا.</p>
     </div>
-    <form id="feedbackForm" class="feedback-form" novalidate>
-      <h3>اكتب رأيك</h3>
-      <label class="ord-f"><span>اسمك الأول</span><input id="fbName" type="text" autocomplete="given-name" maxlength="40" placeholder="مثال: سارة"></label>
-      <label class="ord-f"><span>المنتج</span><select id="fbProduct"><option value="">اختار المنتج</option></select></label>
-      <fieldset class="fb-stars">
-        <legend>تقييمك</legend>
-        <label><input type="radio" name="fbRating" value="5"><span>★★★★★</span></label>
-        <label><input type="radio" name="fbRating" value="4"><span>★★★★</span></label>
-        <label><input type="radio" name="fbRating" value="3"><span>★★★</span></label>
-        <label><input type="radio" name="fbRating" value="2"><span>★★</span></label>
-        <label><input type="radio" name="fbRating" value="1"><span>★</span></label>
-      </fieldset>
-      <label class="ord-f"><span>تعليقك</span><textarea id="fbComment" rows="3" maxlength="500" placeholder="قولنا رأيك في المنتج والتوصيل"></textarea></label>
-      <p id="fbErr" class="ord-err" hidden></p>
-      <button class="ord-send" type="submit">ابعت رأيك للمراجعة</button>
-      <p class="ord-fine">هيفتح واتساب برسالة جاهزة. رأيك مش هيظهر على الموقع إلا بعد مراجعته والموافقة عليه.</p>
-    </form>
+    <p class="feedback-note">افتح أي منتج ودوس «آراء العملاء» عشان تشوف آراء الناس عنه أو تكتب رأيك.</p>
   </section>
 
   <section class="info" aria-label="معلومات الطلب">
@@ -176,7 +160,40 @@
     <p class="lb-desc" id="lbDesc"></p>
     <div class="lb-opts" id="lbOpts"></div>
     <div class="lb-dots" id="lbDots"></div>
+    <div id="lbReviews" class="lb-reviews"></div>
+    <button id="lbFeedback" class="lb-feedback" type="button">⭐ آراء العملاء عن المنتج ده</button>
     <button id="lbOrder" class="lb-order" type="button">اطلب المنتج ده</button>
+  </div>
+</div>
+
+<div id="fbModal" class="ord" hidden>
+  <div class="ord-sheet" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+    <button id="fbX" class="ord-x" type="button" aria-label="إغلاق">✕</button>
+    <div class="ord-top">
+      <img id="fbImg" alt="" width="64" height="80">
+      <div class="ord-meta">
+        <h2 id="fbTitle"></h2>
+        <div class="ord-price">آراء العملاء</div>
+      </div>
+    </div>
+    <div id="fbReviews" class="fb-reviews"></div>
+    <form id="feedbackForm" novalidate>
+      <h3 class="fb-form-title">اكتب رأيك في المنتج ده</h3>
+      <label class="ord-f"><span>اسمك الأول</span><input id="fbName" type="text" autocomplete="given-name" maxlength="40" placeholder="مثال: سارة"></label>
+      <label class="ord-f"><span>رقم الواتساب اللي طلبت بيه (للتأكد بس ومش هيظهر)</span><input id="fbPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr"></label>
+      <fieldset class="fb-stars">
+        <legend>تقييمك</legend>
+        <label><input type="radio" name="fbRating" value="5"><span>★★★★★</span></label>
+        <label><input type="radio" name="fbRating" value="4"><span>★★★★</span></label>
+        <label><input type="radio" name="fbRating" value="3"><span>★★★</span></label>
+        <label><input type="radio" name="fbRating" value="2"><span>★★</span></label>
+        <label><input type="radio" name="fbRating" value="1"><span>★</span></label>
+      </fieldset>
+      <label class="ord-f"><span>تعليقك</span><textarea id="fbComment" rows="3" maxlength="500" placeholder="قولنا رأيك في المنتج والتوصيل"></textarea></label>
+      <p id="fbErr" class="ord-err" hidden></p>
+      <button class="ord-send" type="submit">ابعت رأيك للمراجعة</button>
+      <p class="ord-fine">هيفتح واتساب برسالة جاهزة فيها صورة واسم المنتج. هنطابق رقمك مع الطلب، ورأيك مش هيظهر إلا بعد التأكد والموافقة عليه. رقمك مش هيظهر على الموقع.</p>
+    </form>
   </div>
 </div>
 
