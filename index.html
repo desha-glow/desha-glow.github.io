@@ -104,6 +104,33 @@
   <section id="grid" class="grid" aria-live="polite"></section>
   <p id="empty" class="empty" hidden>مفيش منتج بالاسم ده. جرّب كلمة تانية أو اختار قسم تاني.</p>
 
+  <section class="feedback" id="feedback" aria-label="آراء عملائنا">
+    <div class="feedback-head">
+      <h2>آراء عملائنا</h2>
+      <p>رأيك يهمنا وبيطمن عملاء جداد. اكتب تجربتك، وهنراجعها وننشرها بعد التأكد منها.</p>
+    </div>
+    <div id="feedbackList" class="feedback-list" aria-live="polite">
+      <p class="feedback-empty">آراء عملائنا الحقيقية هتظهر هنا قريبًا.</p>
+    </div>
+    <form id="feedbackForm" class="feedback-form" novalidate>
+      <h3>اكتب رأيك</h3>
+      <label class="ord-f"><span>اسمك الأول</span><input id="fbName" type="text" autocomplete="given-name" maxlength="40" placeholder="مثال: سارة"></label>
+      <label class="ord-f"><span>المنتج</span><select id="fbProduct"><option value="">اختار المنتج</option></select></label>
+      <fieldset class="fb-stars">
+        <legend>تقييمك</legend>
+        <label><input type="radio" name="fbRating" value="5"><span>★★★★★</span></label>
+        <label><input type="radio" name="fbRating" value="4"><span>★★★★</span></label>
+        <label><input type="radio" name="fbRating" value="3"><span>★★★</span></label>
+        <label><input type="radio" name="fbRating" value="2"><span>★★</span></label>
+        <label><input type="radio" name="fbRating" value="1"><span>★</span></label>
+      </fieldset>
+      <label class="ord-f"><span>تعليقك</span><textarea id="fbComment" rows="3" maxlength="500" placeholder="قولنا رأيك في المنتج والتوصيل"></textarea></label>
+      <p id="fbErr" class="ord-err" hidden></p>
+      <button class="ord-send" type="submit">ابعت رأيك للمراجعة</button>
+      <p class="ord-fine">هيفتح واتساب برسالة جاهزة. رأيك مش هيظهر على الموقع إلا بعد مراجعته والموافقة عليه.</p>
+    </form>
+  </section>
+
   <section class="info" aria-label="معلومات الطلب">
     <div class="info-grid">
       <article class="info-card"><h2>إزاي تطلب؟</h2><p>اختار المنتج واللون أو المقاس والكمية، وابعتلنا بياناتك. هنكلمك على واتساب لتأكيد الطلب قبل الشحن.</p></article>

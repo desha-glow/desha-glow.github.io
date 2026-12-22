@@ -228,3 +228,26 @@ main[data-view="products"] .cats,main[data-view="products"] .hero-banner,main[da
 .card-desc{font-size:12.5px;color:#6E4A4A}
 .opt{font-size:11.5px}
 .foot-note{color:rgba(255,255,255,.86);font-size:12.5px}
+
+/* ===== customer feedback ===== */
+.feedback{max-width:1100px;margin:0 auto;padding:26px 14px 8px}
+.feedback-head{text-align:center;max-width:640px;margin:0 auto 16px}
+.feedback-head h2{margin:0 0 7px;color:var(--plum);font-size:22px}
+.feedback-head p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.75}
+.feedback-list{display:grid;gap:12px;margin-bottom:16px}
+.feedback-empty,.feedback-card,.feedback-form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow)}
+.feedback-empty{margin:0;text-align:center;color:var(--muted);font-size:13.5px}
+.feedback-card h3{margin:0;color:var(--plum);font-size:15px}
+.feedback-stars{color:#D99A2B;letter-spacing:2px;margin:5px 0}
+.feedback-product{color:var(--muted);font-size:12px;font-weight:700}
+.feedback-card p{margin:8px 0 0;color:var(--ink);font-size:14px;line-height:1.75}
+.feedback-verified{display:inline-block;margin-top:10px;background:#E7F5EC;color:#1B6B3A;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800}
+.feedback-form{max-width:640px;margin:0 auto}
+.feedback-form h3{margin:0 0 14px;color:var(--plum);font-size:17px;text-align:center}
+.fb-stars{border:0;padding:0;margin:2px 0 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fb-stars legend{float:right;margin-inline-end:10px;font-size:12px;font-weight:700;color:var(--plum)}
+.fb-stars label{cursor:pointer}
+.fb-stars input{position:absolute;opacity:0;pointer-events:none}
+.fb-stars span{display:block;border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:#D99A2B;background:#FFFDFC;font-size:14px;letter-spacing:1px}
+.fb-stars input:checked+span{border-color:var(--pink);background:var(--pink-soft);box-shadow:0 0 0 3px rgba(159,81,93,.13)}
+@media(min-width:760px){.feedback{padding-inline:18px}.feedback-list{grid-template-columns:repeat(3,1fr)}}

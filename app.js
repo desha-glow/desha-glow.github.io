@@ -440,7 +440,7 @@ fetch('products.json')
     state.data = ovApply(d, ov);
     const wa = d.brand.whatsapp;
     ['#waTop', '#waFoot'].forEach(s => el(s).href = wa);
-    buildChips(); buildCats(); buildStations(); render(); wire();
+    buildChips(); buildCats(); buildStations(); buildFeedback(); render(); wire();
   })
   .catch(err => {
     el('#grid').innerHTML = '<p class="empty">مش قادرين نحمّل الكتالوج. جرّب تحديث الصفحة.</p>';
@@ -464,3 +464,47 @@ function countEntry() {
 }
 if (!document.getElementById('intro')) countEntry();
 document.addEventListener('dg:entered', countEntry, { once: true });
+
+/* ---- customer feedback (approved entries in feedback.json) ---- */
+function escHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+async function buildFeedback() {
+  const select = el('#fbProduct');
+  if (select && state.data) {
+    state.data.products.forEach(p => {
+      const o = document.createElement('option');
+      o.value = p.name; o.textContent = p.name;
+      select.appendChild(o);
+    });
+  }
+  try {
+    const r = await fetch('feedback.json', { cache: 'no-store' });
+    if (!r.ok) return;
+    const rows = await r.json();
+    if (!Array.isArray(rows) || !rows.length) return;
+    el('#feedbackList').innerHTML = rows.slice(0, 12).map(x => {
+      const rating = Math.max(1, Math.min(5, Number(x.rating) || 5));
+      return `<article class="feedback-card"><h3>${escHtml(x.name)}</h3><div class="feedback-stars" aria-label="${rating} من 5">${'★'.repeat(rating)}${'☆'.repeat(5-rating)}</div><div class="feedback-product">${escHtml(x.product)}</div><p>${escHtml(x.comment)}</p>${x.verified ? '<span class="feedback-verified">عملية شراء مؤكدة</span>' : ''}</article>`;
+    }).join('');
+  } catch (e) {}
+  const form = el('#feedbackForm');
+  if (!form || form.dataset.wired) return;
+  form.dataset.wired = '1';
+  form.addEventListener('submit', ev => {
+    ev.preventDefault();
+    const name = el('#fbName').value.trim();
+    const product = el('#fbProduct').value;
+    const rating = (form.querySelector('input[name="fbRating"]:checked') || {}).value;
+    const comment = el('#fbComment').value.trim();
+    const err = m => { const x = el('#fbErr'); x.textContent = m; x.hidden = false; };
+    el('#fbErr').hidden = true;
+    if (name.length < 2) return err('اكتب اسمك الأول');
+    if (!product) return err('اختار المنتج');
+    if (!rating) return err('اختار تقييمك بالنجوم');
+    if (comment.length < 3) return err('اكتب تعليقك');
+    const text = `فيدباك جديد من موقع Désha Glow\nالاسم: ${name}\nالمنتج: ${product}\nالتقييم: ${rating} من 5\nالتعليق: ${comment}\n\nأوافق على نشر رأيي على الموقع بعد مراجعته.`;
+    const wa = (state.data && state.data.brand.whatsapp) || 'https://wa.me/201062173741';
+    window.open(wa + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  });
+}
