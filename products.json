@@ -1,969 +1,969 @@
 {
-  "brand": {
-    "name": "DÉSHA GLOW",
-    "tagline": "Your Beauty, Your Signature",
-    "sub": "عطور · سكن كير · شنط",
-    "whatsapp": "https://wa.me/201062173741",
-    "currency": "ج.م"
+ "brand": {
+  "name": "DÉSHA GLOW",
+  "tagline": "Your Beauty, Your Signature",
+  "sub": "عطور · سكن كير · شنط",
+  "whatsapp": "https://wa.me/201062173741",
+  "currency": "ج.م"
+ },
+ "sections": [
+  {
+   "id": "perfumes",
+   "name": "عطور"
   },
-  "sections": [
-    {
-      "id": "perfumes",
-      "name": "عطور"
-    },
-    {
-      "id": "skincare",
-      "name": "سكن كير"
-    },
-    {
-      "id": "bags",
-      "name": "شنط"
-    },
-    {
-      "id": "shoes",
-      "name": "أحذية"
-    }
-  ],
-  "products": [
-    {
-      "id": "bag-ht",
-      "name": "شنطة كروس HT",
-      "section": "bags",
-      "price": 200,
-      "colors": [
-        "أسود",
-        "بيج/بني",
-        "وردي فاتح",
-        "لبني",
-        "موف",
-        "نبيتي",
-        "أخضر نعناعي",
-        "وردي غامق",
-        "أبيض"
-      ],
-      "desc": "شنطة كروس صغيرة بحزام كتف وقماشة ملفوفة على اليد — ٩ ألوان.",
-      "images": [
-        "ht01.webp",
-        "ht04%20%287%29.webp",
-        "ht05%20%285%29.webp",
-        "ht06%20%283%29.webp",
-        "ht07%20%285%29.webp",
-        "ht08%20%285%29.webp",
-        "ht09%20%283%29.webp",
-        "ht10%20%284%29.webp",
-        "ht11.webp",
-        "ht02%20%282%29.webp",
-        "ht03%20%284%29.webp"
-      ]
-    },
-    {
-      "id": "bag-leather",
-      "name": "شنطة يد جلد تقيل",
-      "section": "bags",
-      "price": 150,
-      "colors": [
-        "كريمي",
-        "بيج",
-        "بني",
-        "رمادي",
-        "نبيتي",
-        "أبيض",
-        "أسود"
-      ],
-      "desc": "شنطة يد جلد تقيل بشكل كلاسيكي، بتفاصيل ذهبية وسلسلة كتف.",
-      "images": [
-        "bag-leather-1.webp",
-        "bag-leather-2.webp",
-        "bag-leather-3.webp",
-        "bag-leather-4.webp",
-        "bag-leather-5.webp",
-        "bag-leather-6.webp",
-        "bag-leather-7.webp"
-      ]
-    },
-    {
-      "id": "bag-gazelle",
-      "name": "شنطة ٢ في ١ يد وكروس",
-      "section": "bags",
-      "price": 200,
-      "colors": [
-        "أبيض",
-        "بيج",
-        "بني",
-        "أسود",
-        "نبيتي",
-        "بني غامق"
-      ],
-      "desc": "شنطة صغيرة بحزام كتف، تنفع يد وكروس، مع تعليقة سبحة.",
-      "images": [
-        "bag-gazelle-1.webp",
-        "bag-gazelle-2.webp",
-        "bag-gazelle-3.webp",
-        "bag-gazelle-4.webp",
-        "bag-gazelle-5.webp",
-        "bag-gazelle-6.webp"
-      ]
-    },
-    {
-      "id": "bag-emily",
-      "name": "شنطة يد بطبع ورود",
-      "section": "bags",
-      "price": 280,
-      "colors": [
-        "وردي",
-        "أسود",
-        "أزرق",
-        "بني",
-        "أبيض",
-        "بيج",
-        "وردي غامق"
-      ],
-      "desc": "شنطة يد قماش بطبع ورود، واسعة ومناسبة للاستخدام اليومي.",
-      "images": [
-        "bag-emily-1.webp",
-        "bag-emily-2.webp",
-        "bag-emily-3.webp",
-        "bag-emily-4.webp",
-        "bag-emily-5.webp",
-        "bag-emily-6.webp",
-        "bag-emily-7.webp"
-      ]
-    },
-    {
-      "id": "bag-straw",
-      "name": "شنطة يد وكروس حصيرة",
-      "section": "bags",
-      "price": 200,
-      "colors": [
-        "برجندي",
-        "بني",
-        "أبيض",
-        "أسود",
-        "بيج",
-        "وردي",
-        "لبني"
-      ],
-      "desc": "شنطة حصيرة بحزام كتف، خفيفة وشكلها صيفي.",
-      "images": [
-        "bag-straw-1.webp",
-        "bag-straw-2.webp",
-        "bag-straw-3.webp",
-        "bag-straw-4.webp",
-        "bag-straw-5.webp"
-      ]
-    },
-    {
-      "id": "bag-monogram",
-      "name": "شنطة كتف مونوجرام",
-      "section": "bags",
-      "price": 180,
-      "colors": [
-        "بيج",
-        "رمادي",
-        "أسود",
-        "أبيض",
-        "بني غامق"
-      ],
-      "desc": "شنطة كتف بطبع مونوجرام، مقاس متوسط ومساحة داخلية مريحة.",
-      "images": [
-        "bag-monogram-1.webp",
-        "bag-monogram-2.webp",
-        "bag-monogram-3.webp",
-        "bag-monogram-4.webp",
-        "bag-monogram-5.webp",
-        "bag-monogram-6.webp"
-      ]
-    },
-    {
-      "id": "bag-beads",
-      "name": "شنطة ميني بالسبحة",
-      "section": "bags",
-      "price": 180,
-      "colors": [
-        "أسود",
-        "برجندي",
-        "بيج",
-        "بينك",
-        "بني",
-        "بني غامق"
-      ],
-      "desc": "شنطة ميني بحزام كتف وتعليقة سبحة، تنفع للخروج والسواريه.",
-      "images": [
-        "bag-beads-1.webp",
-        "bag-beads-2.webp",
-        "bag-beads-3.webp",
-        "bag-beads-4.webp"
-      ]
-    },
-    {
-      "id": "perfume-men-1",
-      "name": "برفان فيرساتشي إيروس – الغطا الأزرق",
-      "section": "perfumes",
-      "price": 250,
-      "oldPrice": 280,
-      "priceNote": "٢٥٠ ج.م للواحد · ٤٠٠ ج.م للاتنين",
-      "colors": [],
-      "desc": "برفان رجالي بريحة منعشة، الزجاجة سودا بغطا أزرق، رشاش.",
-      "images": [
-        "perfume-men-1.webp"
-      ]
-    },
-    {
-      "id": "perfume-men-2",
-      "name": "برفان فرانكل أفنتوس من أساف",
-      "section": "perfumes",
-      "price": 250,
-      "oldPrice": 280,
-      "priceNote": "٢٥٠ ج.م للواحد · ٤٠٠ ج.م للاتنين",
-      "colors": [],
-      "desc": "برفان رجالي بريحة فواكه ودخان، زجاجة سودا مطفي، رشاش.",
-      "images": [
-        "perfume-men-2.webp"
-      ]
-    },
-    {
-      "id": "perfume-men-3",
-      "name": "برفان بليو دي شانيل",
-      "section": "perfumes",
-      "price": 250,
-      "oldPrice": 280,
-      "priceNote": "٢٥٠ ج.م للواحد · ٤٠٠ ج.م للاتنين",
-      "colors": [],
-      "desc": "برفان رجالي بريحة خشبية منعشة، زجاجة سودا مربعة بغطا فضي، رشاش.",
-      "images": [
-        "perfume-men-3c.webp"
-      ]
-    },
-    {
-      "id": "perfume-men-4",
-      "name": "برفان سترونجر ويذ يو أبسولوتلي",
-      "section": "perfumes",
-      "price": 250,
-      "oldPrice": 280,
-      "priceNote": "٢٥٠ ج.م للواحد · ٤٠٠ ج.م للاتنين",
-      "colors": [],
-      "desc": "برفان رجالي بريحة عنبر حلوة، زجاجة نبيتي غامق بغطا ذهبي، رشاش.",
-      "images": [
-        "perfume-men-4.webp"
-      ]
-    },
-    {
-      "id": "perfume-men-5",
-      "name": "برفان فيرساتشي إيروس – الأخضر",
-      "section": "perfumes",
-      "price": 250,
-      "oldPrice": 280,
-      "priceNote": "٢٥٠ ج.م للواحد · ٤٠٠ ج.م للاتنين",
-      "colors": [],
-      "desc": "برفان رجالي بريحة منعشة، زجاجة أخضر بغطا أخضر، رشاش.",
-      "images": [
-        "perfume-men-5c.webp"
-      ]
-    },
-    {
-      "id": "perfume-men-6",
-      "name": "برفان سترونجر ويذ يو إنتنسلي",
-      "section": "perfumes",
-      "price": 250,
-      "oldPrice": 280,
-      "priceNote": "٢٥٠ ج.م للواحد · ٤٠٠ ج.م للاتنين",
-      "colors": [],
-      "desc": "برفان رجالي بريحة كراميل وتوابل، زجاجة كهرماني بغطا ذهبي، رشاش.",
-      "images": [
-        "perfume-men-6.webp"
-      ]
-    },
-    {
-      "id": "perfume-men-7",
-      "name": "برفان وايلد كولت من أساف",
-      "section": "perfumes",
-      "price": 250,
-      "oldPrice": 280,
-      "priceNote": "٢٥٠ ج.م للواحد · ٤٠٠ ج.م للاتنين",
-      "colors": [],
-      "desc": "برفان رجالي بريحة خضرا مسكية، زجاجة منتي مطفي بغطا أبيض، رشاش.",
-      "images": [
-        "perfume-men-7.webp"
-      ]
-    },
-    {
-      "id": "perfume-men-8",
-      "name": "برفان أرابيان عود – عود كمبودي",
-      "section": "perfumes",
-      "price": 250,
-      "oldPrice": 280,
-      "priceNote": "٢٥٠ ج.م للواحد · ٤٠٠ ج.م للاتنين",
-      "colors": [],
-      "desc": "برفان رجالي بريحة العود الكمبودي، زجاجة ذهبي مضلّع، ١٠٠ مل.",
-      "images": [
-        "perfume-men-8d.webp"
-      ]
-    },
-    {
-      "id": "perfume-men-9",
-      "name": "برفان كوبان توباكو",
-      "section": "perfumes",
-      "price": 250,
-      "oldPrice": 280,
-      "priceNote": "٢٥٠ ج.م للواحد · ٤٠٠ ج.م للاتنين",
-      "colors": [],
-      "desc": "برفان رجالي بريحة التوباكو، زجاجة بني مضلّع بغطا ذهبي، ١٠٠ مل.",
-      "images": [
-        "perfume-men-9.webp"
-      ]
-    },
-    {
-      "id": "perfume-men-10",
-      "name": "برفان جريك توباكو",
-      "section": "perfumes",
-      "price": 250,
-      "oldPrice": 280,
-      "priceNote": "٢٥٠ ج.م للواحد · ٤٠٠ ج.م للاتنين",
-      "colors": [],
-      "desc": "برفان رجالي بريحة التوباكو، زجاجة شفاف بغطا ذهبي، ١٠٠ مل.",
-      "images": [
-        "perfume-men-10.webp"
-      ]
-    },
-    {
-      "id": "perfume-vanilla",
-      "name": "مجموعة عطور فانيليا ٣ قطع",
-      "section": "perfumes",
-      "price": 170,
-      "colors": [],
-      "desc": "مجموعة ٣ عطور بروائح فانيليا ومسك وعود، ثابتة ومناسبة كهدية.",
-      "images": [
-        "perfume-shot-1.webp",
-        "perfume-shot-2.webp",
-        "perfume-shot-3.webp",
-        "perfume-shot-4.webp",
-        "perfume-shot-5.webp",
-        "perfume-shot-6.webp"
-      ]
-    },
-    {
-      "id": "skin-cerave-cream",
-      "name": "سيرافي كريم مرطب",
-      "section": "skincare",
-      "price": 225,
-      "priceNote": "٢٢٥ ج.م للصغير (٣٤٠ جم) · ٢٩٥ ج.م للكبير (٤٥٣ جم)",
-      "sizes": [
-        "٣٤٠ جم — ٢٢٥ ج.م",
-        "٤٥٣ جم — ٢٩٥ ج.م"
-      ],
-      "desc": "كريم سيرافي المرطب للبشرة الجافة، بثلاث سيراميدات وحمض الهيالورونيك. متوفر بحجمين.",
-      "images": [
-        "skin-cerave-cream-1.webp",
-        "skin-cerave-cream-2%20%282%29.webp",
-        "skin-cerave-cream-3%20%282%29.webp"
-      ]
-    },
-    {
-      "id": "skin-cerave-cleansers",
-      "name": "سيرافي غسول",
-      "section": "skincare",
-      "price": 295,
-      "priceNote": "٢٩٥ ج.م لـ٢٣٦ مل · ٣٨٠ ج.م لـ٤٧٣ مل",
-      "sizes": [
-        "٢٣٦ مل — ٢٩٥ ج.م",
-        "٤٧٣ مل — ٣٨٠ ج.م"
-      ],
-      "colors": [
-        "فومينج",
-        "SA سموثينج",
-        "بليش كنترول"
-      ],
-      "desc": "غسول سيرافي للوجه: فومينج للبشرة الدهنية، SA للبشرة الخشنة، وبليش كنترول للحبوب.",
-      "images": [
-        "skin-cerave-cleansers-1%20%282%29.webp",
-        "skin-cerave-cleansers-2%20%282%29.webp",
-        "skin-cerave-cleansers-3%20%282%29.webp",
-        "skin-cerave-cleansers-4%20%282%29.webp"
-      ]
-    },
-    {
-      "id": "skin-cerave-lotion",
-      "name": "سيرافي لوشن مرطب ٤٧٣ مل",
-      "section": "skincare",
-      "priceNote": "عند الطلب",
-      "sizes": [],
-      "colors": [],
-      "desc": "لوشن سيرافي المرطب للبشرة الجافة، ٤٧٣ مل، خالي من العطر.",
-      "images": [
-        "skin-cerave-lotion-1%20%282%29.webp"
-      ]
-    },
-    {
-      "id": "skin-sunblock",
-      "name": "صن بلوك SPF ٥٠",
-      "section": "skincare",
-      "price": 295,
-      "priceNote": "٢٩٥ ج.م للواحد · ٥٠٠ ج.م للاتنين",
-      "sizes": [],
-      "colors": [
-        "فيتشي كابيتال سوليل",
-        "فيتشي تنتد",
-        "لاروش بوزيه أنثيليوس أويل كنترول",
-        "لاروش بوزيه أنثيليوس كريم",
-        "لاروش بوزيه أنثيليوس إنفزيبل",
-        "لاروش بوزيه أنثيليوس ضد البقع"
-      ],
-      "desc": "صن بلوك للوجه بحماية عالية SPF ٥٠ من فيتشي ولاروش بوزيه، للبشرة الدهنية والمختلطة.",
-      "images": [
-        "skin-sunblock-1%20%282%29.webp",
-        "skin-sunblock-2%20%282%29.webp",
-        "skin-sunblock-3%20%282%29.webp",
-        "skin-sunblock-4%20%282%29.webp",
-        "skin-sunblock-5%20%282%29.webp",
-        "skin-sunblock-6%20%282%29.webp",
-        "skin-sunblock-7%20%282%29.webp",
-        "skin-sunblock-8%20%282%29.webp",
-        "skin-sunblock-9%20%282%29.webp",
-        "skin-sunblock-10%20%282%29.webp",
-        "skin-sunblock-11%20%282%29.webp"
-      ]
-    },
-    {
-      "id": "skin-ordinary-glycolic",
-      "name": "ذا أورديناري جليكوليك أسيد ٧٪",
-      "section": "skincare",
-      "price": 390,
-      "sizes": [],
-      "colors": [],
-      "desc": "تونر مقشر بحمض الجليكوليك ٧٪، بينقّي البشرة ويوحد لونها ويقلل المسام. ٢٤٠ مل.",
-      "images": [
-        "skin-ordinary-glycolic-1%20%282%29.webp",
-        "skin-ordinary-glycolic-2%20%282%29.webp",
-        "skin-ordinary-glycolic-3%20%282%29.webp"
-      ]
-    },
-    {
-      "id": "skin-lrp-micellar",
-      "name": "لاروش بوزيه إيفاكلار ميسيلار",
-      "section": "skincare",
-      "price": 250,
-      "sizes": [],
-      "colors": [],
-      "desc": "ماء ميسيلار مزيل مكياج وتنظيف للبشرة الدهنية والحساسة، ٢٠٠ مل.",
-      "images": [
-        "skin-lrp-micellar-1.webp"
-      ]
-    },
-    {
-      "id": "skin-beesline-intimate",
-      "name": "بيسلاين غسول المناطق الحساسة",
-      "section": "skincare",
-      "price": 290,
-      "sizes": [],
-      "colors": [],
-      "desc": "غسول بيسلاين لتفتيح والعناية بالمناطق الحساسة، مناسب للبشرة الحساسة.",
-      "images": [
-        "skin-beesline-intimate-1%20%283%29.webp"
-      ]
-    },
-    {
-      "id": "skin-beesline-toner",
-      "name": "بيسلاين تونر تفتيح وإشراقة",
-      "section": "skincare",
-      "price": 290,
-      "sizes": [],
-      "colors": [],
-      "desc": "تونر بيسلاين لتفتيح الوجه وإضفاء إشراقة طبيعية، بتكنولوجيا LUMISKIN.",
-      "images": [
-        "skin-beesline-toner-1%20%282%29.webp"
-      ]
-    },
-    {
-      "id": "skin-beesline-facewash",
-      "name": "بيسلاين غسول الوجه المفتح",
-      "section": "skincare",
-      "price": 300,
-      "sizes": [],
-      "colors": [],
-      "desc": "غسول وجه بيسلاين للتفتيح والإشراقة، للبشرة الدهنية والمختلطة.",
-      "images": [
-        "skin-beesline-facewash-1%20%282%29.webp"
-      ]
-    },
-    {
-      "id": "body-mist",
-      "name": "سبلاش معطر للجسم",
-      "section": "skincare",
-      "price": 300,
-      "priceNote": "٣٠٠ ج.م للواحد · ٥٥٠ ج.م للاتنين",
-      "colors": [],
-      "desc": "سبلاش معطر للجسم برشاش، ٢٣٦ مل، بروائح حلوة وخفيفة وثبات طويل.",
-      "images": [
-        "body-mist-r4.webp",
-        "body-mist-r2.webp",
-        "body-mist-r3.webp"
-      ]
-    },
-    {
-      "id": "bag-woven-guess-scarf",
-      "name": "شنطة توتة منسوجة بإيشارب",
-      "section": "bags",
-      "price": 250,
-      "colors": [
-        "بيج بمقبض بني",
-        "بيج بمقبض أسود",
-        "بيج بمقبض بني غامق",
-        "بيج بمقبض أبيض",
-        "نبيتي",
-        "بيج بمقبض بيج"
-      ],
-      "desc": "توتة منسوجة كبيرة بإيشارب حرير على اليد ومقبض جلد — ٦ ألوان.",
-      "images": [
-        "bg13.webp",
-        "bg02.webp",
-        "bg05.webp",
-        "bg03.webp",
-        "bg04.webp",
-        "bg06.webp",
-        "bg07.webp",
-        "bg08.webp",
-        "bg09.webp",
-        "bg10.webp",
-        "bg11.webp",
-        "bg12.webp"
-      ]
-    },
-    {
-      "id": "bag-fendi-tote",
-      "name": "شنطة توتة منسوجة FENDI ROMA",
-      "section": "bags",
-      "price": 250,
-      "colors": [
-        "بيج بمقبض توبي",
-        "بيج بمقبض بيج",
-        "بيج بمقبض وردي",
-        "بيج بمقبض بني غامق",
-        "كراميل",
-        "بيج بمقبض كحلي",
-        "بيج بمقبض أسود",
-        "أخضر",
-        "بيج بمقبض برجندي"
-      ],
-      "desc": "توتة منسوجة بإيشارب حرير، مكتوب عليها FENDI ROMA — ٩ ألوان.",
-      "images": [
-        "bg01.webp",
-        "fendi-01.webp",
-        "fendi-02.webp",
-        "fendi-03.webp",
-        "fendi-04.webp",
-        "fendi-05.webp",
-        "fendi-06.webp",
-        "fendi-07.webp",
-        "fendi-08.webp",
-        "fendi-09.webp"
-      ],
-      "colorImages": {
-        "بيج بمقبض توبي": "bg01.webp",
-        "بيج بمقبض بيج": "fendi-01.webp",
-        "بيج بمقبض وردي": "fendi-02.webp",
-        "بيج بمقبض بني غامق": "fendi-04.webp",
-        "كراميل": "fendi-05.webp",
-        "بيج بمقبض كحلي": "fendi-06.webp",
-        "بيج بمقبض أسود": "fendi-07.webp",
-        "أخضر": "fendi-08.webp",
-        "بيج بمقبض برجندي": "fendi-09.webp"
-      }
-    },
-    {
-      "id": "bag-miu-studded",
-      "name": "شنطة توتة منسوجة مسمّرة",
-      "section": "bags",
-      "price": 200,
-      "colors": [
-        "بيج",
-        "أسود",
-        "رمادي",
-        "بني",
-        "بمبي"
-      ],
-      "desc": "توتة منسوجة مسمّرة على الجناب، ومعاها جراب صغير بنفس اللون — ٥ ألوان.",
-      "images": [
-        "bg26.webp",
-        "bg14.webp",
-        "bg15.webp",
-        "bg16.webp",
-        "bg17.webp",
-        "bg18.webp",
-        "bg19.webp",
-        "bg20.webp",
-        "bg21.webp",
-        "bg22.webp",
-        "bg23.webp",
-        "bg24.webp",
-        "bg25.webp"
-      ]
-    },
-    {
-      "id": "bag-mini-scarf",
-      "name": "شنطة ميني بإيشارب حرير",
-      "section": "bags",
-      "price": 320,
-      "colors": [
-        "كريمي",
-        "نبيتي",
-        "بيج فاتح",
-        "أسود",
-        "توبي"
-      ],
-      "desc": "شنطة ميني بإيشارب حرير على اليد وقفل سحاب — ٥ ألوان.",
-      "images": [
-        "bg34.webp",
-        "bg27.webp",
-        "bg28.webp",
-        "bg29.webp",
-        "bg30.webp",
-        "bg31.webp",
-        "bg32.webp",
-        "bg33.webp"
-      ]
-    },
-    {
-      "id": "bag-gucci-beads",
-      "name": "شنطة توتة منسوجة بمقبض خرز",
-      "section": "bags",
-      "price": 280,
-      "colors": [
-        "بيج",
-        "توبي",
-        "نبيتي",
-        "أبيض",
-        "بني",
-        "أسود",
-        "بني غامق"
-      ],
-      "desc": "توتة منسوجة بمقبض خرز وحزام كتف — ٧ ألوان.",
-      "images": [
-        "bg44.webp",
-        "bg36.webp",
-        "bg37.webp",
-        "bg38.webp",
-        "bg35.webp",
-        "bg39.webp",
-        "bg40.webp",
-        "bg41.webp",
-        "bg42.webp",
-        "bg43.webp"
-      ]
-    },
-    {
-      "id": "bag-snake-chain",
-      "name": "شنطة ميني سنيك بسلسلة",
-      "section": "bags",
-      "price": 220,
-      "colors": [
-        "ليوبارد",
-        "ليوبارد أبيض",
-        "أسود",
-        "بني",
-        "أبيض",
-        "فضي",
-        "بني غامق",
-        "برجندي"
-      ],
-      "desc": "شنطة ميني بسلسلة ذهبية وقفل ماسي — ٨ ألوان.",
-      "images": [
-        "bg54.webp",
-        "bg45.webp",
-        "bg46.webp",
-        "bg50.webp",
-        "bg47.webp",
-        "bg48.webp",
-        "bg49.webp",
-        "bg51.webp",
-        "bg52.webp",
-        "bg53.webp",
-        "bg55.webp",
-        "bg56.webp",
-        "bg57.webp"
-      ]
-    },
-    {
-      "id": "bag-woven-leather-edge",
-      "name": "شنطة توتة منسوجة بحواف جلد",
-      "section": "bags",
-      "price": 320,
-      "colors": [
-        "أسود",
-        "بيج",
-        "بني",
-        "كريمي",
-        "لبني",
-        "بني غامق"
-      ],
-      "desc": "توتة منسوجة بقاعدة وأطراف جلد، حزام كتف وكروس — ٦ ألوان.",
-      "images": [
-        "bg62.webp",
-        "bg58.webp",
-        "bg59.webp",
-        "bg64.webp",
-        "bg65.webp",
-        "bg60.webp",
-        "bg61.webp",
-        "bg63.webp"
-      ]
-    },
-    {
-      "id": "bag-canvas-bow",
-      "name": "شنطة كانفاس بقوس جلد",
-      "section": "bags",
-      "price": 250,
-      "colors": [
-        "كريمي",
-        "بيج",
-        "بني",
-        "أبيض",
-        "أسود",
-        "بني غامق",
-        "نبيتي"
-      ],
-      "desc": "شنطة كانفاس منسوج بقوس جلد على الوش — ٧ ألوان.",
-      "images": [
-        "bg67.webp",
-        "bg74.webp",
-        "bg66.webp",
-        "bg68.webp",
-        "bg69.webp",
-        "bg70.webp",
-        "bg71.webp",
-        "bg72.webp",
-        "bg73.webp"
-      ]
-    },
-    {
-      "id": "bag-nylon-tote-nojdara",
-      "name": "شنطة توت نايلون بيج",
-      "section": "bags",
-      "price": 185,
-      "oldPrice": 225,
-      "colors": [
-        "بيج",
-        "بني",
-        "أسود",
-        "رمادي",
-        "كحلي"
-      ],
-      "desc": "شنطة توت نايلون بيج بباتش «NOJDARA Story» — خفيفة وواسعة، بمقاس مريح لليوم كله.",
-      "images": [
-        "b7p1-05.webp",
-        "b7p1-01.webp",
-        "b7p1-02.webp",
-        "b7p1-03.webp",
-        "b7p1-04.webp"
-      ]
-    },
-    {
-      "id": "bag-quilt-g-studs",
-      "name": "شنطة كتف كويلت بفصوص G",
-      "section": "bags",
-      "price": 240,
-      "oldPrice": 280,
-      "colors": [
-        "بني",
-        "كاميل",
-        "بيج",
-        "نبيتي",
-        "رمادي",
-        "أبيض",
-        "أسود"
-      ],
-      "desc": "شنطة كتف مبطنة بكويلت وفصوص G — ٧ ألوان.",
-      "images": [
-        "b7p2-09.webp",
-        "b7p2-01.webp",
-        "b7p2-02.webp",
-        "b7p2-03.webp",
-        "b7p2-04.webp",
-        "b7p2-05.webp",
-        "b7p2-06.webp",
-        "b7p2-07.webp",
-        "b7p2-08.webp"
-      ]
-    },
-    {
-      "id": "bag-rope-basket",
-      "name": "شنطة باسكت مضفّرة بحبل",
-      "section": "bags",
-      "price": 250,
-      "oldPrice": 320,
-      "colors": [
-        "أحمر",
-        "نبيتي",
-        "بني",
-        "أزرق",
-        "أبيض",
-        "بيج",
-        "أسود"
-      ],
-      "desc": "شنطة باسكت مضفّرة بحبل بتقفيلة شارم — ٧ ألوان.",
-      "images": [
-        "b7p3-10.webp",
-        "b7p3-01.webp",
-        "b7p3-02.webp",
-        "b7p3-03.webp",
-        "b7p3-04.webp",
-        "b7p3-05.webp",
-        "b7p3-06.webp",
-        "b7p3-07.webp",
-        "b7p3-08.webp",
-        "b7p3-09.webp"
-      ]
-    },
-    {
-      "id": "bag-mini-cherry",
-      "name": "شنطة ميني كريمي بتشان كرز",
-      "section": "bags",
-      "price": 250,
-      "oldPrice": 320,
-      "colors": [
-        "كريمي",
-        "بيج",
-        "بني",
-        "نبيتي",
-        "بني غامق",
-        "أسود",
-        "أخضر زيتوني"
-      ],
-      "desc": "شنطة ميني مضفّرة بتشان كرز دهبي — لمسة كيوت لأي لوك.",
-      "images": [
-        "b7p4-01.webp",
-        "b7p4-02.webp",
-        "b7p4-03.webp",
-        "b7p4-04.webp",
-        "b7p4-05.webp",
-        "b7p4-06.webp",
-        "b7p4-07.webp",
-        "b7p4-08.webp",
-        "b7p4-09.webp",
-        "b7p4-10.webp",
-        "b7p4-11.webp",
-        "b7p4-12.webp"
-      ]
-    },
-    {
-      "id": "bag-coach-straw-boston",
-      "name": "شنطة Coach سترو بوسطن",
-      "section": "bags",
-      "price": 250,
-      "oldPrice": 320,
-      "colors": [
-        "بيج بحواف أسود",
-        "أبيض",
-        "أزرق",
-        "بني مضفّر",
-        "بيج بحواف برجندي"
-      ],
-      "desc": "شنطة Coach سترو موديل بوسطن — بيج بحواف جلد أسود، وأبيض وأزرق وبرجندي ونسخة بني مضفّرة.",
-      "images": [
-        "b7p5-04.webp",
-        "b7p5-01.webp",
-        "b7p5-02.webp",
-        "b7p5-03.webp",
-        "b7p5-05.webp",
-        "b7p5-06.webp",
-        "b7p5-07.webp",
-        "b7p5-08.webp",
-        "b7p5-09.webp"
-      ]
-    },
-    {
-      "id": "bag-tweed-houndstooth",
-      "name": "شنطة تويد هيرينج بون",
-      "section": "bags",
-      "price": 250,
-      "colors": [
-        "رمادي بمقابض بني"
-      ],
-      "desc": "شنطة تويد هيرينج بون بحزام GG دهبي وإيشارب مربوطة.",
-      "images": [
-        "b7p6-01.webp",
-        "b7p6-02.webp",
-        "b7p6-03.webp"
-      ]
-    },
-    {
-      "id": "bag-trend-tote",
-      "name": "الشنطة التريند",
-      "section": "bags",
-      "price": 235,
-      "oldPrice": 280,
-      "colors": [
-        "بني غامق"
-      ],
-      "desc": "الشنطة التريند — توت جلد مضفّر بحزام كتف، مقاس كبير وعملي.",
-      "images": [
-        "b7p7-01.webp",
-        "b7p7-02.webp",
-        "b7p7-03.webp",
-        "b7p7-04.webp",
-        "b7p7-05.webp"
-      ]
-    },
-    {
-      "id": "bag-ktkta-strap",
-      "name": "شنطة كتكوته بحزام يطول ويقصر",
-      "section": "bags",
-      "price": 180,
-      "colors": [
-        "أسود",
-        "نبيتي",
-        "بني غامق",
-        "بني",
-        "كريمي",
-        "أبيض"
-      ],
-      "desc": "شنطة كتكوته بملمس جلد مشغول وحلية معدنية، بحزام كتف يطول ويقصر — ٦ ألوان.",
-      "images": [
-        "ktk1-01.webp",
-        "ktk1-02.webp",
-        "ktk1-03.webp",
-        "ktk1-04.webp",
-        "ktk1-05.webp",
-        "ktk1-06.webp"
-      ],
-      "colorImages": {
-        "أسود": "ktk1-01.webp",
-        "نبيتي": "ktk1-02.webp",
-        "بني غامق": "ktk1-03.webp",
-        "بني": "ktk1-04.webp",
-        "كريمي": "ktk1-05.webp",
-        "أبيض": "ktk1-06.webp"
-      }
-    },
-    {
-      "id": "bag-ktkta-cross",
-      "name": "شنطة كتكوته كروس ويد",
-      "section": "bags",
-      "price": 220,
-      "colors": [
-        "أبيض",
-        "بيج",
-        "رمادي",
-        "أسود",
-        "بني",
-        "برجندي"
-      ],
-      "desc": "شنطة كتكوته كروس ويد، جسم منسوج بحواف جلد ومقبضين، مع حزام كتف — ٦ ألوان.",
-      "images": [
-        "ktk2-01.webp",
-        "ktk2-02.webp",
-        "ktk2-03.webp",
-        "ktk2-04.webp",
-        "ktk2-05.webp",
-        "ktk2-06.webp"
-      ],
-      "colorImages": {
-        "أبيض": "ktk2-01.webp",
-        "بيج": "ktk2-02.webp",
-        "رمادي": "ktk2-03.webp",
-        "أسود": "ktk2-04.webp",
-        "بني": "ktk2-05.webp",
-        "برجندي": "ktk2-06.webp"
-      }
-    }
-  ]
+  {
+   "id": "skincare",
+   "name": "سكن كير"
+  },
+  {
+   "id": "bags",
+   "name": "شنط"
+  },
+  {
+   "id": "shoes",
+   "name": "أحذية"
+  }
+ ],
+ "products": [
+  {
+   "id": "bag-ht",
+   "name": "شنطة كروس HT",
+   "section": "bags",
+   "price": 200,
+   "colors": [
+    "أسود",
+    "بيج/بني",
+    "وردي فاتح",
+    "لبني",
+    "موف",
+    "نبيتي",
+    "أخضر نعناعي",
+    "وردي غامق",
+    "أبيض"
+   ],
+   "desc": "شنطة كروس صغيرة بحزام كتف وقماشة ملفوفة على اليد — ٩ ألوان.",
+   "images": [
+    "ht01.webp",
+    "ht04%20%287%29.webp",
+    "ht05%20%285%29.webp",
+    "ht06%20%283%29.webp",
+    "ht07%20%285%29.webp",
+    "ht08%20%285%29.webp",
+    "ht09%20%283%29.webp",
+    "ht10%20%284%29.webp",
+    "ht11.webp",
+    "ht02%20%282%29.webp",
+    "ht03%20%284%29.webp"
+   ]
+  },
+  {
+   "id": "bag-leather",
+   "name": "شنطة يد جلد تقيل",
+   "section": "bags",
+   "price": 150,
+   "colors": [
+    "كريمي",
+    "بيج",
+    "بني",
+    "رمادي",
+    "نبيتي",
+    "أبيض",
+    "أسود"
+   ],
+   "desc": "شنطة يد جلد تقيل بشكل كلاسيكي، بتفاصيل ذهبية وسلسلة كتف.",
+   "images": [
+    "bag-leather-1.webp",
+    "bag-leather-2.webp",
+    "bag-leather-3.webp",
+    "bag-leather-4.webp",
+    "bag-leather-5.webp",
+    "bag-leather-6.webp",
+    "bag-leather-7.webp"
+   ]
+  },
+  {
+   "id": "bag-gazelle",
+   "name": "شنطة ٢ في ١ يد وكروس",
+   "section": "bags",
+   "price": 200,
+   "colors": [
+    "أبيض",
+    "بيج",
+    "بني",
+    "أسود",
+    "نبيتي",
+    "بني غامق"
+   ],
+   "desc": "شنطة صغيرة بحزام كتف، تنفع يد وكروس، مع تعليقة سبحة.",
+   "images": [
+    "bag-gazelle-1.webp",
+    "bag-gazelle-2.webp",
+    "bag-gazelle-3.webp",
+    "bag-gazelle-4.webp",
+    "bag-gazelle-5.webp",
+    "bag-gazelle-6.webp"
+   ]
+  },
+  {
+   "id": "bag-emily",
+   "name": "شنطة يد بطبع ورود",
+   "section": "bags",
+   "price": 280,
+   "colors": [
+    "وردي",
+    "أسود",
+    "أزرق",
+    "بني",
+    "أبيض",
+    "بيج",
+    "وردي غامق"
+   ],
+   "desc": "شنطة يد قماش بطبع ورود، واسعة ومناسبة للاستخدام اليومي.",
+   "images": [
+    "bag-emily-1.webp",
+    "bag-emily-2.webp",
+    "bag-emily-3.webp",
+    "bag-emily-4.webp",
+    "bag-emily-5.webp",
+    "bag-emily-6.webp",
+    "bag-emily-7.webp"
+   ]
+  },
+  {
+   "id": "bag-straw",
+   "name": "شنطة يد وكروس حصيرة",
+   "section": "bags",
+   "price": 200,
+   "colors": [
+    "برجندي",
+    "بني",
+    "أبيض",
+    "أسود",
+    "بيج",
+    "وردي",
+    "لبني"
+   ],
+   "desc": "شنطة حصيرة بحزام كتف، خفيفة وشكلها صيفي.",
+   "images": [
+    "bag-straw-1.webp",
+    "bag-straw-2.webp",
+    "bag-straw-3.webp",
+    "bag-straw-4.webp",
+    "bag-straw-5.webp"
+   ]
+  },
+  {
+   "id": "bag-monogram",
+   "name": "شنطة كتف مونوجرام",
+   "section": "bags",
+   "price": 180,
+   "colors": [
+    "بيج",
+    "رمادي",
+    "أسود",
+    "أبيض",
+    "بني غامق"
+   ],
+   "desc": "شنطة كتف بطبع مونوجرام، مقاس متوسط ومساحة داخلية مريحة.",
+   "images": [
+    "bag-monogram-1.webp",
+    "bag-monogram-2.webp",
+    "bag-monogram-3.webp",
+    "bag-monogram-4.webp",
+    "bag-monogram-5.webp",
+    "bag-monogram-6.webp"
+   ]
+  },
+  {
+   "id": "bag-beads",
+   "name": "شنطة ميني بالسبحة",
+   "section": "bags",
+   "price": 180,
+   "colors": [
+    "أسود",
+    "برجندي",
+    "بيج",
+    "بينك",
+    "بني",
+    "بني غامق"
+   ],
+   "desc": "شنطة ميني بحزام كتف وتعليقة سبحة، تنفع للخروج والسواريه.",
+   "images": [
+    "bag-beads-1.webp",
+    "bag-beads-2.webp",
+    "bag-beads-3.webp",
+    "bag-beads-4.webp"
+   ]
+  },
+  {
+   "id": "perfume-men-1",
+   "name": "برفان فيرساتشي إيروس – الغطا الأزرق",
+   "section": "perfumes",
+   "price": 250,
+   "oldPrice": 280,
+   "priceNote": "٢٥٠ ج.م للواحد · ٤٠٠ ج.م للاتنين",
+   "colors": [],
+   "desc": "برفان رجالي بريحة منعشة، الزجاجة سودا بغطا أزرق، رشاش.",
+   "images": [
+    "perfume-men-1.webp"
+   ]
+  },
+  {
+   "id": "perfume-men-2",
+   "name": "برفان فرانكل أفنتوس من أساف",
+   "section": "perfumes",
+   "price": 250,
+   "oldPrice": 280,
+   "priceNote": "٢٥٠ ج.م للواحد · ٤٠٠ ج.م للاتنين",
+   "colors": [],
+   "desc": "برفان رجالي بريحة فواكه ودخان، زجاجة سودا مطفي، رشاش.",
+   "images": [
+    "perfume-men-2.webp"
+   ]
+  },
+  {
+   "id": "perfume-men-3",
+   "name": "برفان بليو دي شانيل",
+   "section": "perfumes",
+   "price": 250,
+   "oldPrice": 280,
+   "priceNote": "٢٥٠ ج.م للواحد · ٤٠٠ ج.م للاتنين",
+   "colors": [],
+   "desc": "برفان رجالي بريحة خشبية منعشة، زجاجة سودا مربعة بغطا فضي، رشاش.",
+   "images": [
+    "perfume-men-3c.webp"
+   ]
+  },
+  {
+   "id": "perfume-men-4",
+   "name": "برفان سترونجر ويذ يو أبسولوتلي",
+   "section": "perfumes",
+   "price": 250,
+   "oldPrice": 280,
+   "priceNote": "٢٥٠ ج.م للواحد · ٤٠٠ ج.م للاتنين",
+   "colors": [],
+   "desc": "برفان رجالي بريحة عنبر حلوة، زجاجة نبيتي غامق بغطا ذهبي، رشاش.",
+   "images": [
+    "perfume-men-4.webp"
+   ]
+  },
+  {
+   "id": "perfume-men-5",
+   "name": "برفان فيرساتشي إيروس – الأخضر",
+   "section": "perfumes",
+   "price": 250,
+   "oldPrice": 280,
+   "priceNote": "٢٥٠ ج.م للواحد · ٤٠٠ ج.م للاتنين",
+   "colors": [],
+   "desc": "برفان رجالي بريحة منعشة، زجاجة أخضر بغطا أخضر، رشاش.",
+   "images": [
+    "perfume-men-5c.webp"
+   ]
+  },
+  {
+   "id": "perfume-men-6",
+   "name": "برفان سترونجر ويذ يو إنتنسلي",
+   "section": "perfumes",
+   "price": 250,
+   "oldPrice": 280,
+   "priceNote": "٢٥٠ ج.م للواحد · ٤٠٠ ج.م للاتنين",
+   "colors": [],
+   "desc": "برفان رجالي بريحة كراميل وتوابل، زجاجة كهرماني بغطا ذهبي، رشاش.",
+   "images": [
+    "perfume-men-6.webp"
+   ]
+  },
+  {
+   "id": "perfume-men-7",
+   "name": "برفان وايلد كولت من أساف",
+   "section": "perfumes",
+   "price": 250,
+   "oldPrice": 280,
+   "priceNote": "٢٥٠ ج.م للواحد · ٤٠٠ ج.م للاتنين",
+   "colors": [],
+   "desc": "برفان رجالي بريحة خضرا مسكية، زجاجة منتي مطفي بغطا أبيض، رشاش.",
+   "images": [
+    "perfume-men-7.webp"
+   ]
+  },
+  {
+   "id": "perfume-men-8",
+   "name": "برفان أرابيان عود – عود كمبودي",
+   "section": "perfumes",
+   "price": 250,
+   "oldPrice": 280,
+   "priceNote": "٢٥٠ ج.م للواحد · ٤٠٠ ج.م للاتنين",
+   "colors": [],
+   "desc": "برفان رجالي بريحة العود الكمبودي، زجاجة ذهبي مضلّع، ١٠٠ مل.",
+   "images": [
+    "perfume-men-8d.webp"
+   ]
+  },
+  {
+   "id": "perfume-men-9",
+   "name": "برفان كوبان توباكو",
+   "section": "perfumes",
+   "price": 250,
+   "oldPrice": 280,
+   "priceNote": "٢٥٠ ج.م للواحد · ٤٠٠ ج.م للاتنين",
+   "colors": [],
+   "desc": "برفان رجالي بريحة التوباكو، زجاجة بني مضلّع بغطا ذهبي، ١٠٠ مل.",
+   "images": [
+    "perfume-men-9.webp"
+   ]
+  },
+  {
+   "id": "perfume-men-10",
+   "name": "برفان جريك توباكو",
+   "section": "perfumes",
+   "price": 250,
+   "oldPrice": 280,
+   "priceNote": "٢٥٠ ج.م للواحد · ٤٠٠ ج.م للاتنين",
+   "colors": [],
+   "desc": "برفان رجالي بريحة التوباكو، زجاجة شفاف بغطا ذهبي، ١٠٠ مل.",
+   "images": [
+    "perfume-men-10.webp"
+   ]
+  },
+  {
+   "id": "perfume-vanilla",
+   "name": "مجموعة عطور فانيليا ٣ قطع",
+   "section": "perfumes",
+   "price": 170,
+   "colors": [],
+   "desc": "مجموعة ٣ عطور بروائح فانيليا ومسك وعود، ثابتة ومناسبة كهدية.",
+   "images": [
+    "perfume-shot-1.webp",
+    "perfume-shot-2.webp",
+    "perfume-shot-3.webp",
+    "perfume-shot-4.webp",
+    "perfume-shot-5.webp",
+    "perfume-shot-6.webp"
+   ]
+  },
+  {
+   "id": "skin-cerave-cream",
+   "name": "سيرافي كريم مرطب",
+   "section": "skincare",
+   "price": 225,
+   "priceNote": "٢٢٥ ج.م للصغير (٣٤٠ جم) · ٢٩٥ ج.م للكبير (٤٥٣ جم)",
+   "sizes": [
+    "٣٤٠ جم — ٢٢٥ ج.م",
+    "٤٥٣ جم — ٢٩٥ ج.م"
+   ],
+   "desc": "كريم سيرافي المرطب للبشرة الجافة، بثلاث سيراميدات وحمض الهيالورونيك. متوفر بحجمين.",
+   "images": [
+    "skin-cerave-cream-1.webp",
+    "skin-cerave-cream-2%20%282%29.webp",
+    "skin-cerave-cream-3%20%282%29.webp"
+   ]
+  },
+  {
+   "id": "skin-cerave-cleansers",
+   "name": "سيرافي غسول",
+   "section": "skincare",
+   "price": 295,
+   "priceNote": "٢٩٥ ج.م لـ٢٣٦ مل · ٣٨٠ ج.م لـ٤٧٣ مل",
+   "sizes": [
+    "٢٣٦ مل — ٢٩٥ ج.م",
+    "٤٧٣ مل — ٣٨٠ ج.م"
+   ],
+   "colors": [
+    "فومينج",
+    "SA سموثينج",
+    "بليش كنترول"
+   ],
+   "desc": "غسول سيرافي للوجه: فومينج للبشرة الدهنية، SA للبشرة الخشنة، وبليش كنترول للحبوب.",
+   "images": [
+    "skin-cerave-cleansers-1%20%282%29.webp",
+    "skin-cerave-cleansers-2%20%282%29.webp",
+    "skin-cerave-cleansers-3%20%282%29.webp",
+    "skin-cerave-cleansers-4%20%282%29.webp"
+   ]
+  },
+  {
+   "id": "skin-cerave-lotion",
+   "name": "سيرافي لوشن مرطب ٤٧٣ مل",
+   "section": "skincare",
+   "priceNote": "عند الطلب",
+   "sizes": [],
+   "colors": [],
+   "desc": "لوشن سيرافي المرطب للبشرة الجافة، ٤٧٣ مل، خالي من العطر.",
+   "images": [
+    "skin-cerave-lotion-1%20%282%29.webp"
+   ]
+  },
+  {
+   "id": "skin-sunblock",
+   "name": "صن بلوك SPF ٥٠",
+   "section": "skincare",
+   "price": 295,
+   "priceNote": "٢٩٥ ج.م للواحد · ٥٠٠ ج.م للاتنين",
+   "sizes": [],
+   "colors": [
+    "فيتشي كابيتال سوليل",
+    "فيتشي تنتد",
+    "لاروش بوزيه أنثيليوس أويل كنترول",
+    "لاروش بوزيه أنثيليوس كريم",
+    "لاروش بوزيه أنثيليوس إنفزيبل",
+    "لاروش بوزيه أنثيليوس ضد البقع"
+   ],
+   "desc": "صن بلوك للوجه بحماية عالية SPF ٥٠ من فيتشي ولاروش بوزيه، للبشرة الدهنية والمختلطة.",
+   "images": [
+    "skin-sunblock-1%20%282%29.webp",
+    "skin-sunblock-2%20%282%29.webp",
+    "skin-sunblock-3%20%282%29.webp",
+    "skin-sunblock-4%20%282%29.webp",
+    "skin-sunblock-5%20%282%29.webp",
+    "skin-sunblock-6%20%282%29.webp",
+    "skin-sunblock-7%20%282%29.webp",
+    "skin-sunblock-8%20%282%29.webp",
+    "skin-sunblock-9%20%282%29.webp",
+    "skin-sunblock-10%20%282%29.webp",
+    "skin-sunblock-11%20%282%29.webp"
+   ]
+  },
+  {
+   "id": "skin-ordinary-glycolic",
+   "name": "ذا أورديناري جليكوليك أسيد ٧٪",
+   "section": "skincare",
+   "price": 390,
+   "sizes": [],
+   "colors": [],
+   "desc": "تونر مقشر بحمض الجليكوليك ٧٪، بينقّي البشرة ويوحد لونها ويقلل المسام. ٢٤٠ مل.",
+   "images": [
+    "skin-ordinary-glycolic-1%20%282%29.webp",
+    "skin-ordinary-glycolic-2%20%282%29.webp",
+    "skin-ordinary-glycolic-3%20%282%29.webp"
+   ]
+  },
+  {
+   "id": "skin-lrp-micellar",
+   "name": "لاروش بوزيه إيفاكلار ميسيلار",
+   "section": "skincare",
+   "price": 250,
+   "sizes": [],
+   "colors": [],
+   "desc": "ماء ميسيلار مزيل مكياج وتنظيف للبشرة الدهنية والحساسة، ٢٠٠ مل.",
+   "images": [
+    "skin-lrp-micellar-1.webp"
+   ]
+  },
+  {
+   "id": "skin-beesline-intimate",
+   "name": "بيسلاين غسول المناطق الحساسة",
+   "section": "skincare",
+   "price": 290,
+   "sizes": [],
+   "colors": [],
+   "desc": "غسول بيسلاين لتفتيح والعناية بالمناطق الحساسة، مناسب للبشرة الحساسة.",
+   "images": [
+    "skin-beesline-intimate-1%20%283%29.webp"
+   ]
+  },
+  {
+   "id": "skin-beesline-toner",
+   "name": "بيسلاين تونر تفتيح وإشراقة",
+   "section": "skincare",
+   "price": 290,
+   "sizes": [],
+   "colors": [],
+   "desc": "تونر بيسلاين لتفتيح الوجه وإضفاء إشراقة طبيعية، بتكنولوجيا LUMISKIN.",
+   "images": [
+    "skin-beesline-toner-1%20%282%29.webp"
+   ]
+  },
+  {
+   "id": "skin-beesline-facewash",
+   "name": "بيسلاين غسول الوجه المفتح",
+   "section": "skincare",
+   "price": 300,
+   "sizes": [],
+   "colors": [],
+   "desc": "غسول وجه بيسلاين للتفتيح والإشراقة، للبشرة الدهنية والمختلطة.",
+   "images": [
+    "skin-beesline-facewash-1%20%282%29.webp"
+   ]
+  },
+  {
+   "id": "body-mist",
+   "name": "سبلاش معطر للجسم",
+   "section": "skincare",
+   "price": 300,
+   "priceNote": "٣٠٠ ج.م للواحد · ٥٥٠ ج.م للاتنين",
+   "colors": [],
+   "desc": "سبلاش معطر للجسم برشاش، ٢٣٦ مل، بروائح حلوة وخفيفة وثبات طويل.",
+   "images": [
+    "body-mist-r4.webp",
+    "body-mist-r2.webp",
+    "body-mist-r3.webp"
+   ]
+  },
+  {
+   "id": "bag-woven-guess-scarf",
+   "name": "شنطة توتة منسوجة بإيشارب",
+   "section": "bags",
+   "price": 250,
+   "colors": [
+    "بيج بمقبض بني",
+    "بيج بمقبض أسود",
+    "بيج بمقبض بني غامق",
+    "بيج بمقبض أبيض",
+    "نبيتي",
+    "بيج بمقبض بيج"
+   ],
+   "desc": "توتة منسوجة كبيرة بإيشارب حرير على اليد ومقبض جلد — ٦ ألوان.",
+   "images": [
+    "bg13.webp",
+    "bg02.webp",
+    "bg05.webp",
+    "bg03.webp",
+    "bg04.webp",
+    "bg06.webp",
+    "bg07.webp",
+    "bg08.webp",
+    "bg09.webp",
+    "bg10.webp",
+    "bg11.webp",
+    "bg12.webp"
+   ]
+  },
+  {
+   "id": "bag-fendi-tote",
+   "name": "شنطة توتة منسوجة FENDI ROMA",
+   "section": "bags",
+   "price": 250,
+   "colors": [
+    "بيج بمقبض توبي",
+    "بيج بمقبض بيج",
+    "بيج بمقبض وردي",
+    "بيج بمقبض بني غامق",
+    "كراميل",
+    "بيج بمقبض كحلي",
+    "بيج بمقبض أسود",
+    "أخضر",
+    "بيج بمقبض برجندي"
+   ],
+   "desc": "توتة منسوجة بإيشارب حرير، مكتوب عليها FENDI ROMA — ٩ ألوان.",
+   "images": [
+    "bg01.webp",
+    "fendi-01.webp",
+    "fendi-02.webp",
+    "fendi-03.webp",
+    "fendi-04.webp",
+    "fendi-05.webp",
+    "fendi-06.webp",
+    "fendi-07.webp",
+    "fendi-08.webp",
+    "fendi-09.webp"
+   ],
+   "colorImages": {
+    "بيج بمقبض توبي": "bg01.webp",
+    "بيج بمقبض بيج": "fendi-01.webp",
+    "بيج بمقبض وردي": "fendi-02.webp",
+    "بيج بمقبض بني غامق": "fendi-04.webp",
+    "كراميل": "fendi-05.webp",
+    "بيج بمقبض كحلي": "fendi-06.webp",
+    "بيج بمقبض أسود": "fendi-07.webp",
+    "أخضر": "fendi-08.webp",
+    "بيج بمقبض برجندي": "fendi-09.webp"
+   }
+  },
+  {
+   "id": "bag-miu-studded",
+   "name": "شنطة توتة منسوجة مسمّرة",
+   "section": "bags",
+   "price": 200,
+   "colors": [
+    "بيج",
+    "أسود",
+    "رمادي",
+    "بني",
+    "بمبي"
+   ],
+   "desc": "توتة منسوجة مسمّرة على الجناب، ومعاها جراب صغير بنفس اللون — ٥ ألوان.",
+   "images": [
+    "bg26.webp",
+    "bg14.webp",
+    "bg15.webp",
+    "bg16.webp",
+    "bg17.webp",
+    "bg18.webp",
+    "bg19.webp",
+    "bg20.webp",
+    "bg21.webp",
+    "bg22.webp",
+    "bg23.webp",
+    "bg24.webp",
+    "bg25.webp"
+   ]
+  },
+  {
+   "id": "bag-mini-scarf",
+   "name": "شنطة ميني بإيشارب حرير",
+   "section": "bags",
+   "price": 320,
+   "colors": [
+    "كريمي",
+    "نبيتي",
+    "بيج فاتح",
+    "أسود",
+    "توبي"
+   ],
+   "desc": "شنطة ميني بإيشارب حرير على اليد وقفل سحاب — ٥ ألوان.",
+   "images": [
+    "bg34.webp",
+    "bg27.webp",
+    "bg28.webp",
+    "bg29.webp",
+    "bg30.webp",
+    "bg31.webp",
+    "bg32.webp",
+    "bg33.webp"
+   ]
+  },
+  {
+   "id": "bag-gucci-beads",
+   "name": "شنطة توتة منسوجة بمقبض خرز",
+   "section": "bags",
+   "price": 280,
+   "colors": [
+    "بيج",
+    "توبي",
+    "نبيتي",
+    "أبيض",
+    "بني",
+    "أسود",
+    "بني غامق"
+   ],
+   "desc": "توتة منسوجة بمقبض خرز وحزام كتف — ٧ ألوان.",
+   "images": [
+    "bg44.webp",
+    "bg36.webp",
+    "bg37.webp",
+    "bg38.webp",
+    "bg35.webp",
+    "bg39.webp",
+    "bg40.webp",
+    "bg41.webp",
+    "bg42.webp",
+    "bg43.webp"
+   ]
+  },
+  {
+   "id": "bag-snake-chain",
+   "name": "شنطة ميني سنيك بسلسلة",
+   "section": "bags",
+   "price": 220,
+   "colors": [
+    "ليوبارد",
+    "ليوبارد أبيض",
+    "أسود",
+    "بني",
+    "أبيض",
+    "فضي",
+    "بني غامق",
+    "برجندي"
+   ],
+   "desc": "شنطة ميني بسلسلة ذهبية وقفل ماسي — ٨ ألوان.",
+   "images": [
+    "bg54.webp",
+    "bg45.webp",
+    "bg46.webp",
+    "bg50.webp",
+    "bg47.webp",
+    "bg48.webp",
+    "bg49.webp",
+    "bg51.webp",
+    "bg52.webp",
+    "bg53.webp",
+    "bg55.webp",
+    "bg56.webp",
+    "bg57.webp"
+   ]
+  },
+  {
+   "id": "bag-woven-leather-edge",
+   "name": "شنطة توتة منسوجة بحواف جلد",
+   "section": "bags",
+   "price": 320,
+   "colors": [
+    "أسود",
+    "بيج",
+    "بني",
+    "كريمي",
+    "لبني",
+    "بني غامق"
+   ],
+   "desc": "توتة منسوجة بقاعدة وأطراف جلد، حزام كتف وكروس — ٦ ألوان.",
+   "images": [
+    "bg62.webp",
+    "bg58.webp",
+    "bg59.webp",
+    "bg64.webp",
+    "bg65.webp",
+    "bg60.webp",
+    "bg61.webp",
+    "bg63.webp"
+   ]
+  },
+  {
+   "id": "bag-canvas-bow",
+   "name": "شنطة كانفاس بقوس جلد",
+   "section": "bags",
+   "price": 250,
+   "colors": [
+    "كريمي",
+    "بيج",
+    "بني",
+    "أبيض",
+    "أسود",
+    "بني غامق",
+    "نبيتي"
+   ],
+   "desc": "شنطة كانفاس منسوج بقوس جلد على الوش — ٧ ألوان.",
+   "images": [
+    "bg67.webp",
+    "bg74.webp",
+    "bg66.webp",
+    "bg68.webp",
+    "bg69.webp",
+    "bg70.webp",
+    "bg71.webp",
+    "bg72.webp",
+    "bg73.webp"
+   ]
+  },
+  {
+   "id": "bag-nylon-tote-nojdara",
+   "name": "شنطة توت نايلون بيج",
+   "section": "bags",
+   "price": 185,
+   "oldPrice": 225,
+   "colors": [
+    "بيج",
+    "بني",
+    "أسود",
+    "رمادي",
+    "كحلي"
+   ],
+   "desc": "شنطة توت نايلون بيج بباتش «NOJDARA Story» — خفيفة وواسعة، بمقاس مريح لليوم كله.",
+   "images": [
+    "b7p1-05.webp",
+    "b7p1-01.webp",
+    "b7p1-02.webp",
+    "b7p1-03.webp",
+    "b7p1-04.webp"
+   ]
+  },
+  {
+   "id": "bag-quilt-g-studs",
+   "name": "شنطة كتف كويلت بفصوص G",
+   "section": "bags",
+   "price": 240,
+   "oldPrice": 280,
+   "colors": [
+    "بني",
+    "كاميل",
+    "بيج",
+    "نبيتي",
+    "رمادي",
+    "أبيض",
+    "أسود"
+   ],
+   "desc": "شنطة كتف مبطنة بكويلت وفصوص G — ٧ ألوان.",
+   "images": [
+    "b7p2-09.webp",
+    "b7p2-01.webp",
+    "b7p2-02.webp",
+    "b7p2-03.webp",
+    "b7p2-04.webp",
+    "b7p2-05.webp",
+    "b7p2-06.webp",
+    "b7p2-07.webp",
+    "b7p2-08.webp"
+   ]
+  },
+  {
+   "id": "bag-rope-basket",
+   "name": "شنطة باسكت مضفّرة بحبل",
+   "section": "bags",
+   "price": 250,
+   "oldPrice": 320,
+   "colors": [
+    "أحمر",
+    "نبيتي",
+    "بني",
+    "أزرق",
+    "أبيض",
+    "بيج",
+    "أسود"
+   ],
+   "desc": "شنطة باسكت مضفّرة بحبل بتقفيلة شارم — ٧ ألوان.",
+   "images": [
+    "b7p3-10.webp",
+    "b7p3-01.webp",
+    "b7p3-02.webp",
+    "b7p3-03.webp",
+    "b7p3-04.webp",
+    "b7p3-05.webp",
+    "b7p3-06.webp",
+    "b7p3-07.webp",
+    "b7p3-08.webp",
+    "b7p3-09.webp"
+   ]
+  },
+  {
+   "id": "bag-mini-cherry",
+   "name": "شنطة ميني كريمي بتشان كرز",
+   "section": "bags",
+   "price": 250,
+   "oldPrice": 320,
+   "colors": [
+    "كريمي",
+    "بيج",
+    "بني",
+    "نبيتي",
+    "بني غامق",
+    "أسود",
+    "أخضر زيتوني"
+   ],
+   "desc": "شنطة ميني مضفّرة بتشان كرز دهبي — لمسة كيوت لأي لوك.",
+   "images": [
+    "b7p4-01.webp",
+    "b7p4-02.webp",
+    "b7p4-03.webp",
+    "b7p4-04.webp",
+    "b7p4-05.webp",
+    "b7p4-06.webp",
+    "b7p4-07.webp",
+    "b7p4-08.webp",
+    "b7p4-09.webp",
+    "b7p4-10.webp",
+    "b7p4-11.webp",
+    "b7p4-12.webp"
+   ]
+  },
+  {
+   "id": "bag-coach-straw-boston",
+   "name": "شنطة Coach سترو بوسطن",
+   "section": "bags",
+   "price": 250,
+   "oldPrice": 320,
+   "colors": [
+    "بيج بحواف أسود",
+    "أبيض",
+    "أزرق",
+    "بني مضفّر",
+    "بيج بحواف برجندي"
+   ],
+   "desc": "شنطة Coach سترو موديل بوسطن — بيج بحواف جلد أسود، وأبيض وأزرق وبرجندي ونسخة بني مضفّرة.",
+   "images": [
+    "b7p5-04.webp",
+    "b7p5-01.webp",
+    "b7p5-02.webp",
+    "b7p5-03.webp",
+    "b7p5-05.webp",
+    "b7p5-06.webp",
+    "b7p5-07.webp",
+    "b7p5-08.webp",
+    "b7p5-09.webp"
+   ]
+  },
+  {
+   "id": "bag-tweed-houndstooth",
+   "name": "شنطة تويد هيرينج بون",
+   "section": "bags",
+   "price": 250,
+   "colors": [
+    "رمادي بمقابض بني"
+   ],
+   "desc": "شنطة تويد هيرينج بون بحزام GG دهبي وإيشارب مربوطة.",
+   "images": [
+    "b7p6-01.webp",
+    "b7p6-02.webp",
+    "b7p6-03.webp"
+   ]
+  },
+  {
+   "id": "bag-trend-tote",
+   "name": "الشنطة التريند",
+   "section": "bags",
+   "price": 235,
+   "oldPrice": 280,
+   "colors": [
+    "بني غامق"
+   ],
+   "desc": "الشنطة التريند — توت جلد مضفّر بحزام كتف، مقاس كبير وعملي.",
+   "images": [
+    "b7p7-01.webp",
+    "b7p7-02.webp",
+    "b7p7-03.webp",
+    "b7p7-04.webp",
+    "b7p7-05.webp"
+   ]
+  },
+  {
+   "id": "bag-ktkta-strap",
+   "name": "شنطة كتكوته بحزام يطول ويقصر",
+   "section": "bags",
+   "price": 180,
+   "colors": [
+    "أسود",
+    "برجندي",
+    "بني غامق",
+    "بني",
+    "كريمي",
+    "أبيض"
+   ],
+   "desc": "شنطة كتكوته بملمس جلد مشغول وحلية معدنية، بحزام كتف يطول ويقصر — ٦ ألوان.",
+   "images": [
+    "ktk1-01.webp",
+    "ktk1-02.webp",
+    "ktk1-03.webp",
+    "ktk1-04.webp",
+    "ktk1-05.webp",
+    "ktk1-06.webp"
+   ],
+   "colorImages": {
+    "أسود": "ktk1-01.webp",
+    "برجندي": "ktk1-02.webp",
+    "بني غامق": "ktk1-03.webp",
+    "بني": "ktk1-04.webp",
+    "كريمي": "ktk1-05.webp",
+    "أبيض": "ktk1-06.webp"
+   }
+  },
+  {
+   "id": "bag-ktkta-cross",
+   "name": "شنطة كتكوته كروس ويد",
+   "section": "bags",
+   "price": 220,
+   "colors": [
+    "أبيض",
+    "بيج",
+    "رمادي",
+    "أسود",
+    "بني",
+    "برجندي"
+   ],
+   "desc": "شنطة كتكوته كروس ويد، جسم منسوج بحواف جلد ومقبضين، مع حزام كتف — ٦ ألوان.",
+   "images": [
+    "ktk2-01.webp",
+    "ktk2-02.webp",
+    "ktk2-03.webp",
+    "ktk2-04.webp",
+    "ktk2-05.webp",
+    "ktk2-06.webp"
+   ],
+   "colorImages": {
+    "أبيض": "ktk2-01.webp",
+    "بيج": "ktk2-02.webp",
+    "رمادي": "ktk2-03.webp",
+    "أسود": "ktk2-04.webp",
+    "بني": "ktk2-05.webp",
+    "برجندي": "ktk2-06.webp"
+   }
+  }
+ ]
 }
