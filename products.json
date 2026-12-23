@@ -26,6 +26,425 @@
  ],
  "products": [
   {
+   "id": "bag-ktkta-2zip",
+   "name": "الكتكوته الكروس ٢ سوسته",
+   "price": 190,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "أبيض",
+    "أسود",
+    "بيج",
+    "بني",
+    "برجندي"
+   ],
+   "colorImages": {
+    "أبيض": "kk1-02.webp",
+    "أسود": "kk1-06.webp",
+    "بيج": "kk1-04.webp",
+    "بني": "kk1-05.webp",
+    "برجندي": "kk1-07.webp"
+   },
+   "images": [
+    "kk1-02.webp",
+    "kk1-01.webp",
+    "kk1-03.webp",
+    "kk1-04.webp",
+    "kk1-05.webp",
+    "kk1-06.webp",
+    "kk1-07.webp",
+    "kk1-08.webp"
+   ]
+  },
+  {
+   "id": "bag-trend-shoulder",
+   "name": "الشنطه الكتف التريند",
+   "price": 220,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "لبني",
+    "رمادي",
+    "بني",
+    "برجندي",
+    "أسود",
+    "بنفسجي"
+   ],
+   "colorImages": {
+    "لبني": "tr2-01.webp",
+    "رمادي": "tr2-02.webp",
+    "بني": "tr2-03.webp",
+    "برجندي": "tr2-04.webp",
+    "أسود": "tr2-05.webp",
+    "بنفسجي": "tr2-06.webp"
+   },
+   "images": [
+    "tr2-01.webp",
+    "tr2-02.webp",
+    "tr2-03.webp",
+    "tr2-04.webp",
+    "tr2-05.webp",
+    "tr2-06.webp"
+   ]
+  },
+  {
+   "id": "bag-ck-block",
+   "name": "CK الكتف الجديده",
+   "price": 200,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "بيج وبرجندي",
+    "بيج وأسود",
+    "أبيض وبرجندي",
+    "أسود"
+   ],
+   "colorImages": {
+    "بيج وبرجندي": "ck3-01.webp",
+    "بيج وأسود": "ck3-03.webp",
+    "أبيض وبرجندي": "ck3-05.webp",
+    "أسود": "ck3-06.webp"
+   },
+   "images": [
+    "ck3-01.webp",
+    "ck3-02.webp",
+    "ck3-03.webp",
+    "ck3-04.webp",
+    "ck3-05.webp",
+    "ck3-06.webp",
+    "ck3-07.webp"
+   ]
+  },
+  {
+   "id": "bag-ktkta-cross-cord",
+   "name": "الكتكوته الكروس",
+   "price": 190,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "برتقالي"
+   ],
+   "colorImages": {
+    "برتقالي": "kd4-01.webp"
+   },
+   "images": [
+    "kd4-01.webp"
+   ]
+  },
+  {
+   "id": "bag-shoulder-cross-mono",
+   "name": "الشنطه الكتف والكروس",
+   "price": 180,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "بيج"
+   ],
+   "colorImages": {
+    "بيج": "kk5-01.webp"
+   },
+   "images": [
+    "kk5-01.webp",
+    "kk5-04.webp",
+    "kk5-03.webp",
+    "kk5-02.webp",
+    "kk5-05.webp"
+   ]
+  },
+  {
+   "id": "bag-leather-scarf",
+   "name": "شنطه جلد بسكارف",
+   "price": 290,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "بني",
+    "برجندي",
+    "بيج",
+    "أبيض"
+   ],
+   "colorImages": {
+    "بني": "sk6-01.webp",
+    "برجندي": "sk6-02.webp",
+    "بيج": "sk6-04.webp",
+    "أبيض": "sk6-07.webp"
+   },
+   "images": [
+    "sk6-01.webp",
+    "sk6-02.webp",
+    "sk6-03.webp",
+    "sk6-04.webp",
+    "sk6-05.webp",
+    "sk6-06.webp",
+    "sk6-07.webp",
+    "sk6-08.webp"
+   ]
+  },
+  {
+   "id": "bag-apple-shoulder",
+   "name": "شنطة كتف تفاحة",
+   "price": 220,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "أزرق",
+    "أبيض",
+    "برجندي",
+    "بني",
+    "رمادي",
+    "بيج",
+    "تان",
+    "بينك"
+   ],
+   "colorImages": {
+    "أزرق": "ap7-01.webp",
+    "أبيض": "ap7-02.webp",
+    "برجندي": "ap7-03.webp",
+    "بني": "ap7-04.webp",
+    "رمادي": "ap7-05.webp",
+    "بيج": "ap7-06.webp",
+    "تان": "ap7-07.webp",
+    "بينك": "ap7-08.webp"
+   },
+   "images": [
+    "ap7-01.webp",
+    "ap7-02.webp",
+    "ap7-03.webp",
+    "ap7-04.webp",
+    "ap7-05.webp",
+    "ap7-06.webp",
+    "ap7-07.webp",
+    "ap7-08.webp",
+    "ap7-09.webp",
+    "ap7-10.webp",
+    "ap7-11.webp"
+   ]
+  },
+  {
+   "id": "bag-ktkta-beads",
+   "name": "الكتكوته ام سبحه",
+   "price": 220,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "بيج",
+    "بيج تاني",
+    "كحلي",
+    "أزرق فاتح",
+    "رمادي",
+    "بني"
+   ],
+   "colorImages": {
+    "بيج": "sb8-02.webp",
+    "بيج تاني": "sb8-08.webp",
+    "كحلي": "sb8-03.webp",
+    "أزرق فاتح": "sb8-07.webp",
+    "رمادي": "sb8-05.webp",
+    "بني": "sb8-04.webp"
+   },
+   "images": [
+    "sb8-02.webp",
+    "sb8-01.webp",
+    "sb8-03.webp",
+    "sb8-04.webp",
+    "sb8-05.webp",
+    "sb8-06.webp",
+    "sb8-07.webp",
+    "sb8-08.webp",
+    "sb8-09.webp"
+   ]
+  },
+  {
+   "id": "bag-alo-velvet-pouch",
+   "name": "الشنطه القطيفه الكتف",
+   "price": 180,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "برتقالي",
+    "بني غامق",
+    "بيج",
+    "رمادي فاتح",
+    "برجندي",
+    "كحلي",
+    "أسود"
+   ],
+   "colorImages": {
+    "برتقالي": "qt9-01.webp",
+    "بني غامق": "qt9-02.webp",
+    "بيج": "qt9-03.webp",
+    "رمادي فاتح": "qt9-04.webp",
+    "برجندي": "qt9-05.webp",
+    "كحلي": "qt9-08.webp",
+    "أسود": "qt9-09.webp"
+   },
+   "images": [
+    "qt9-01.webp",
+    "qt9-02.webp",
+    "qt9-03.webp",
+    "qt9-04.webp",
+    "qt9-05.webp",
+    "qt9-06.webp",
+    "qt9-07.webp",
+    "qt9-08.webp",
+    "qt9-09.webp"
+   ]
+  },
+  {
+   "id": "bag-tote-scarf",
+   "name": "شنطة توت بسكارف",
+   "price": 290,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "أسود",
+    "بيج",
+    "بني",
+    "برجندي"
+   ],
+   "colorImages": {
+    "أسود": "sk6-14.webp",
+    "بيج": "sk6-18.webp",
+    "بني": "sk6-12.webp",
+    "برجندي": "sk6-16.webp"
+   },
+   "images": [
+    "sk6-09.webp",
+    "sk6-10.webp",
+    "sk6-11.webp",
+    "sk6-12.webp",
+    "sk6-13.webp",
+    "sk6-14.webp",
+    "sk6-15.webp",
+    "sk6-16.webp",
+    "sk6-17.webp",
+    "sk6-18.webp",
+    "sk6-19.webp",
+    "sk6-20.webp",
+    "sk6-21.webp"
+   ]
+  },
+  {
+   "id": "bag-braided-handle",
+   "name": "شنطه كتف شيك بخامه نضيفه ويد ضفيره",
+   "price": 200,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "بني",
+    "أسود",
+    "بني غامق",
+    "كحلي",
+    "برجندي",
+    "كريمي"
+   ],
+   "colorImages": {
+    "بني": "p11-01.webp",
+    "أسود": "p11-02.webp",
+    "بني غامق": "p11-03.webp",
+    "كحلي": "p11-04.webp",
+    "برجندي": "p11-05.webp",
+    "كريمي": "p11-06.webp"
+   },
+   "images": [
+    "p11-01.webp",
+    "p11-02.webp",
+    "p11-03.webp",
+    "p11-04.webp",
+    "p11-05.webp",
+    "p11-06.webp",
+    "p11-07.webp",
+    "p11-08.webp"
+   ]
+  },
+  {
+   "id": "bag-emily-loran-cross",
+   "name": "الشنطه الايميلي التحفه كروس ويد",
+   "price": 290,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "أسود",
+    "بني",
+    "أوف وايت",
+    "برجندي"
+   ],
+   "colorImages": {
+    "أسود": "p12-03.webp",
+    "بني": "p12-02.webp",
+    "أوف وايت": "p12-04.webp",
+    "برجندي": "p12-05.webp"
+   },
+   "images": [
+    "p12-02.webp",
+    "p12-01.webp",
+    "p12-03.webp",
+    "p12-04.webp",
+    "p12-05.webp",
+    "p12-06.webp",
+    "p12-07.webp"
+   ]
+  },
+  {
+   "id": "bag-lv-camera-cross",
+   "name": "الشنطه ال LV الجلد كتف وكروس",
+   "price": 200,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "بيج",
+    "أسود",
+    "برجندي",
+    "بني غامق",
+    "أبيض"
+   ],
+   "colorImages": {
+    "بيج": "p13-01.webp",
+    "أسود": "p13-02.webp",
+    "برجندي": "p13-03.webp",
+    "بني غامق": "p13-04.webp",
+    "أبيض": "p13-05.webp"
+   },
+   "images": [
+    "p13-01.webp",
+    "p13-02.webp",
+    "p13-03.webp",
+    "p13-04.webp",
+    "p13-05.webp"
+   ]
+  },
+  {
+   "id": "bag-zara-straw",
+   "name": "شنطة زارا حصيرة",
+   "price": 350,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "بيج",
+    "أسود",
+    "أوف وايت",
+    "برجندي",
+    "بني غامق"
+   ],
+   "colorImages": {
+    "بيج": "p14-06.webp",
+    "أسود": "p14-02.webp",
+    "أوف وايت": "p14-03.webp",
+    "برجندي": "p14-04.webp",
+    "بني غامق": "p14-07.webp"
+   },
+   "images": [
+    "p14-06.webp",
+    "p14-02.webp",
+    "p14-03.webp",
+    "p14-04.webp",
+    "p14-07.webp",
+    "p14-01.webp",
+    "p14-05.webp",
+    "p14-08.webp"
+   ]
+  },
+  {
    "id": "bag-ht",
    "name": "شنطة كروس HT",
    "section": "bags",
@@ -911,11 +1330,12 @@
    "colors": [
     "أسود",
     "برجندي",
+    "بني غامق",
     "بني",
     "كريمي",
     "أبيض"
    ],
-   "desc": "شنطة كتكوته بملمس جلد مشغول وحلية معدنية، بحزام كتف يطول ويقصر — ٥ ألوان.",
+   "desc": "شنطة كتكوته بملمس جلد مشغول وحلية معدنية، بحزام كتف يطول ويقصر — ٦ ألوان.",
    "images": [
     "ktk1-01.webp",
     "ktk1-02.webp",
@@ -927,6 +1347,7 @@
    "colorImages": {
     "أسود": "ktk1-01.webp",
     "برجندي": "ktk1-02.webp",
+    "بني غامق": "ktk1-03.webp",
     "بني": "ktk1-04.webp",
     "كريمي": "ktk1-05.webp",
     "أبيض": "ktk1-06.webp"
