@@ -26,6 +26,30 @@
  ],
  "products": [
   {
+   "id": "bag-leather-two-in-one",
+   "name": "الشنطه الجلد الاتنين في واحد",
+   "price": 250,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "برجندي",
+    "بيج",
+    "أسود",
+    "بني"
+   ],
+   "colorImages": {
+    "برجندي": "m17-01.webp",
+    "بيج": "m17-03.webp",
+    "أسود": "m17-03.webp",
+    "بني": "m17-03.webp"
+   },
+   "images": [
+    "m17-02.webp",
+    "m17-01.webp",
+    "m17-03.webp"
+   ]
+  },
+  {
    "id": "bag-brands-box-cross",
    "name": "شنطه ماركات كتف وكروس",
    "price": 200,
