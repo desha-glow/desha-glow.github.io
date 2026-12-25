@@ -26,6 +26,125 @@
  ],
  "products": [
   {
+   "id": "bag-tote-gg-pouch",
+   "name": "شنطه توتة GG بالبوكيت",
+   "price": 220,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "بني",
+    "أسود",
+    "رمادي",
+    "أحمر",
+    "جملي",
+    "بيج",
+    "أبيض"
+   ],
+   "colorImages": {
+    "بني": "m21-02.webp",
+    "أسود": "m21-03.webp",
+    "رمادي": "m21-05.webp",
+    "أحمر": "m21-06.webp",
+    "جملي": "m21-07.webp",
+    "بيج": "m21-08.webp",
+    "أبيض": "m21-09.webp"
+   },
+   "images": [
+    "m21-02.webp",
+    "m21-01.webp",
+    "m21-03.webp",
+    "m21-04.webp",
+    "m21-05.webp",
+    "m21-06.webp",
+    "m21-07.webp",
+    "m21-08.webp",
+    "m21-09.webp"
+   ]
+  },
+  {
+   "id": "bag-cross-ck-chain",
+   "name": "كروس وكتف",
+   "price": 200,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "برجندي",
+    "أسود",
+    "بيج",
+    "عسلي",
+    "أبيض"
+   ],
+   "colorImages": {
+    "برجندي": "m20-01.webp",
+    "أسود": "m20-03.webp",
+    "بيج": "m20-04.webp",
+    "عسلي": "m20-05.webp",
+    "أبيض": "m20-06.webp"
+   },
+   "images": [
+    "m20-01.webp",
+    "m20-02.webp",
+    "m20-03.webp",
+    "m20-04.webp",
+    "m20-05.webp",
+    "m20-06.webp"
+   ]
+  },
+  {
+   "id": "bag-ktkta-trend-hobo",
+   "name": "الكتكوته التريند",
+   "price": 200,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "كريمي",
+    "برجندي",
+    "أسود",
+    "بني"
+   ],
+   "colorImages": {
+    "كريمي": "m19-01.webp",
+    "برجندي": "m19-02.webp",
+    "أسود": "m19-03.webp",
+    "بني": "m19-04.webp"
+   },
+   "images": [
+    "m19-01.webp",
+    "m19-02.webp",
+    "m19-03.webp",
+    "m19-04.webp",
+    "m19-05.webp"
+   ]
+  },
+  {
+   "id": "bag-leather-beads",
+   "name": "شنطه جلد كتف بسبحه",
+   "price": 250,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "بيج",
+    "بني",
+    "برجندي",
+    "أسود",
+    "بني غامق"
+   ],
+   "colorImages": {
+    "بيج": "m18-01.webp",
+    "بني": "m18-02.webp",
+    "برجندي": "m18-03.webp",
+    "أسود": "m18-04.webp",
+    "بني غامق": "m18-05.webp"
+   },
+   "images": [
+    "m18-01.webp",
+    "m18-02.webp",
+    "m18-03.webp",
+    "m18-04.webp",
+    "m18-05.webp"
+   ]
+  },
+  {
    "id": "bag-shiny-leather",
    "name": "شنطه جلد لمعة",
    "price": 220,
