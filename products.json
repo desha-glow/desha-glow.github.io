@@ -26,6 +26,178 @@
  ],
  "products": [
   {
+   "id": "bag-chanel-cc-twill",
+   "name": "شنطه CC تويل بضفيرة",
+   "price": 220,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "بني غامق",
+    "أسود",
+    "برجندي",
+    "بني",
+    "بيج/أبيض",
+    "أبيض",
+    "بيج/بني"
+   ],
+   "colorImages": {
+    "بني غامق": "m30-01.webp",
+    "أسود": "m30-02.webp",
+    "برجندي": "m30-03.webp",
+    "بني": "m30-05.webp",
+    "بيج/أبيض": "m30-06.webp",
+    "أبيض": "m30-06.webp",
+    "بيج/بني": "m30-07.webp"
+   },
+   "images": [
+    "m30-01.webp",
+    "m30-02.webp",
+    "m30-03.webp",
+    "m30-05.webp",
+    "m30-06.webp",
+    "m30-07.webp",
+    "m30-04.webp"
+   ]
+  },
+  {
+   "id": "bag-gg-twill-pouch",
+   "name": "شنطه GG تويل بالشنطة الصغيرة",
+   "price": 220,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "أسود",
+    "أبيض",
+    "بيج فاتح",
+    "بني",
+    "بيج/بني"
+   ],
+   "colorImages": {
+    "أسود": "m29-01.webp",
+    "أبيض": "m29-02.webp",
+    "بيج فاتح": "m29-04.webp",
+    "بني": "m29-05.webp",
+    "بيج/بني": "m29-07.webp"
+   },
+   "images": [
+    "m29-01.webp",
+    "m29-02.webp",
+    "m29-04.webp",
+    "m29-05.webp",
+    "m29-06.webp",
+    "m29-07.webp",
+    "m29-08.webp",
+    "m29-03.webp"
+   ]
+  },
+  {
+   "id": "bag-twill-beads",
+   "name": "شنطه تويل بأيدي خرز",
+   "price": 220,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "بيج/بني",
+    "برجندي",
+    "برتقالي",
+    "بني غامق",
+    "أسود",
+    "كحلي"
+   ],
+   "colorImages": {
+    "بيج/بني": "m28-03.webp",
+    "برجندي": "m28-01.webp",
+    "برتقالي": "m28-02.webp",
+    "بني غامق": "m28-03.webp",
+    "أسود": "m28-04.webp",
+    "كحلي": "m28-05.webp"
+   },
+   "images": [
+    "m28-01.webp",
+    "m28-02.webp",
+    "m28-03.webp",
+    "m28-04.webp",
+    "m28-05.webp",
+    "m28-06.webp"
+   ]
+  },
+  {
+   "id": "bag-university-tote",
+   "name": "شنطه الجامعه",
+   "price": 250,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "بيج/جملي",
+    "بيج فاتح",
+    "رمادي",
+    "كحلي",
+    "برتقالي",
+    "أسود"
+   ],
+   "colorImages": {
+    "بيج/جملي": "m27-01.webp",
+    "بيج فاتح": "m27-05.webp",
+    "رمادي": "m27-07.webp",
+    "كحلي": "m27-02.webp",
+    "برتقالي": "m27-03.webp",
+    "أسود": "m27-09.webp"
+   },
+   "images": [
+    "m27-01.webp",
+    "m27-02.webp",
+    "m27-03.webp",
+    "m27-04.webp",
+    "m27-05.webp",
+    "m27-07.webp",
+    "m27-08.webp",
+    "m27-09.webp",
+    "m27-06.webp"
+   ]
+  },
+  {
+   "id": "bag-evening-clutch-c",
+   "name": "الكورس السواريه الترند",
+   "price": 200,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "برجندي"
+   ],
+   "colorImages": {
+    "برجندي": "m26-01.webp"
+   },
+   "images": [
+    "m26-01.webp"
+   ]
+  },
+  {
+   "id": "bag-mini-cat-gucci",
+   "name": "شنطه ميني كتكوته غوتشي",
+   "price": 180,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "بيج",
+    "أبيض",
+    "بني غامق",
+    "أسود"
+   ],
+   "colorImages": {
+    "بيج": "m25-05.webp",
+    "أبيض": "m25-04.webp",
+    "بني غامق": "m25-03.webp",
+    "أسود": "m25-02.webp"
+   },
+   "images": [
+    "m25-01.webp",
+    "m25-02.webp",
+    "m25-03.webp",
+    "m25-04.webp",
+    "m25-05.webp"
+   ]
+  },
+  {
    "id": "bag-tote-gg-pouch",
    "name": "شنطه توتة GG بالبوكيت",
    "price": 220,
