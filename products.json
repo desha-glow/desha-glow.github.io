@@ -26,6 +26,35 @@
  ],
  "products": [
   {
+   "id": "bag-cd-embossed",
+   "name": "شنطه CD جلد منقوش",
+   "price": 180,
+   "section": "bags",
+   "desc": "",
+   "colors": [
+    "بني جملي",
+    "أوف وايت",
+    "برجندي",
+    "أسود"
+   ],
+   "colorImages": {
+    "بني جملي": "m31-02.webp",
+    "أوف وايت": "m31-01.webp",
+    "برجندي": "m31-04.webp",
+    "أسود": "m31-05.webp"
+   },
+   "images": [
+    "m31-01.webp",
+    "m31-02.webp",
+    "m31-03.webp",
+    "m31-04.webp",
+    "m31-05.webp",
+    "m31-06.webp",
+    "m31-07.webp",
+    "m31-08.webp"
+   ]
+  },
+  {
    "id": "bag-chanel-cc-twill",
    "name": "شنطه CC تويل بضفيرة",
    "price": 220,
